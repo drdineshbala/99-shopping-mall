@@ -28,25 +28,29 @@
         /* Products Section */
         .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin-top: 15px; }
         .product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; padding-bottom: 15px;}
-        .product-card img { width: 100%; height: 150px; object-fit: cover; border-bottom: 2px solid #eee; }
+        
+        /* Photo placeholder styling */
+        .product-card img { width: 100%; height: 160px; object-fit: contain; background-color: #f9f9f9; padding: 10px; border-bottom: 2px solid #eee; }
+        
         .product-card h4 { margin: 10px 0 5px 0; color: #333; font-size: 1.1rem;}
         .product-card .price { color: #cc0000; font-weight: bold; font-size: 1.3rem; margin-bottom: 10px; }
         .product-card .btn-sm { background-color: #25D366; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; display: inline-block; }
         .product-card .btn-sm:hover { background-color: #1ebd56; }
 
         /* Owner/Logo Section - Perfect Circle */
-        .owner-section { text-align: center; margin-top: 40px; margin-bottom: 20px; }
+        .owner-section { text-align: center; margin-top: 40px; margin-bottom: 20px; display: flex; flex-direction: column; align-items: center; }
         .owner-section img { 
-            width: 240px; 
-            height: 240px; 
+            width: 260px; 
+            height: 260px; 
             border-radius: 50%; 
             object-fit: cover; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
-            border: 5px solid #cc0000; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+            border: 6px solid #cc0000; 
             background-color: #fff;
+            display: block;
         }
-        .owner-section h3 { margin-top: 15px; color: #333; font-size: 1.8rem; }
-        .owner-section p { color: #666; font-size: 1.1rem; }
+        .owner-section h3 { margin-top: 15px; color: #333; font-size: 2rem; }
+        .owner-section p { color: #666; font-size: 1.2rem; }
 
         /* Contact & Buttons */
         .info-box { background: #0033cc; color: white; padding: 20px; border-radius: 10px; margin-top: 20px; text-align: center; }
@@ -95,7 +99,8 @@
         <div class="product-grid">
             <!-- Product 1 -->
             <div class="product-card">
-                <img src="https://via.placeholder.com/200x150?text=Product+1" alt="Product">
+                <!-- Yahan apni photo ka naam daalein, jaise: src="tshirt.jpg" -->
+                <img src="https://via.placeholder.com/200x150/eeeeee/999999?text=Product+1" alt="T-Shirt">
                 <h4>मेंस टी-शर्ट</h4>
                 <div class="price">₹99</div>
                 <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20T-Shirt%20order%20karni%20hai" class="btn-sm" target="_blank">Order Now</a>
@@ -103,7 +108,7 @@
 
             <!-- Product 2 -->
             <div class="product-card">
-                <img src="https://via.placeholder.com/200x150?text=Product+2" alt="Product">
+                <img src="https://via.placeholder.com/200x150/eeeeee/999999?text=Product+2" alt="Teddy">
                 <h4>टेडी बियर</h4>
                 <div class="price">₹99</div>
                 <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Teddy%20Bear%20order%20karna%20hai" class="btn-sm" target="_blank">Order Now</a>
@@ -111,7 +116,7 @@
 
             <!-- Product 3 -->
             <div class="product-card">
-                <img src="https://via.placeholder.com/200x150?text=Product+3" alt="Product">
+                <img src="https://via.placeholder.com/200x150/eeeeee/999999?text=Product+3" alt="Bottle">
                 <h4>वाटर बोतल</h4>
                 <div class="price">₹99</div>
                 <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Water%20Bottle%20order%20karni%20hai" class="btn-sm" target="_blank">Order Now</a>
@@ -119,7 +124,7 @@
             
             <!-- Product 4 -->
             <div class="product-card">
-                <img src="https://via.placeholder.com/200x150?text=Product+4" alt="Product">
+                <img src="https://via.placeholder.com/200x150/eeeeee/999999?text=Product+4" alt="Toy">
                 <h4>बच्चों का खिलौना</h4>
                 <div class="price">₹99</div>
                 <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Toy%20order%20karna%20hai" class="btn-sm" target="_blank">Order Now</a>
@@ -128,6 +133,7 @@
 
         <!-- OWNER / LOGO SECTION -->
         <div class="owner-section">
+            <!-- Yahan aapke logo ki photo ka naam 'logo.jpg' hona chahiye -->
             <img src="logo.jpg" alt="Dinesh Kumar">
             <h3>Dinesh Kumar</h3>
             <p>99 Shopping Mall</p>
