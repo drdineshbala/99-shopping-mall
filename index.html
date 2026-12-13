@@ -63,7 +63,21 @@
         .off { color: #388e3c; font-size: 0.7rem; font-weight: bold; }
         .add-btn { background: #ff9f00; color: white; border: none; padding: 6px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; width: 100%; cursor: pointer; }
 
-        /* 5. Influencer Problem Section (Updated Heading) */
+        /* 5. Customer Reviews Section (RESTORED) */
+        .review-section { background: white; margin: 15px 10px; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .review-section h3 { font-size: 1.1rem; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
+        .review-item { border-bottom: 1px solid #f5f5f5; padding: 10px 0; }
+        .review-item:last-child { border-bottom: none; }
+        .stars { color: #ff9f00; font-size: 0.9rem; margin-bottom: 5px; }
+        .review-text { font-size: 0.85rem; color: #555; }
+        .reviewer-name { font-size: 0.75rem; color: #878787; margin-top: 5px; font-weight: bold; }
+        .btn-see-all { color: #2874f0; font-size: 0.8rem; cursor: pointer; text-decoration: underline; background: none; border: none; }
+
+        /* All Reviews Modal */
+        .all-reviews-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 2000; overflow-y: auto; padding: 20px; }
+        .close-all-reviews { position: fixed; top: 15px; right: 15px; background: red; color: white; border: none; padding: 8px 12px; border-radius: 4px; font-weight: bold; cursor: pointer; z-index: 2001; }
+
+        /* 6. Influencer Program Section */
         .influencer-section { background: linear-gradient(135deg, #f3e5f5, #e1bee7); border: 2px dashed #8e24aa; border-radius: 10px; margin: 15px 10px; padding: 20px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         .influencer-section h2 { color: #6a1b9a; font-size: 1.3rem; margin-bottom: 10px; }
         .influencer-section p { font-size: 0.9rem; color: #333; margin-bottom: 10px; line-height: 1.6; text-align: left;}
@@ -71,7 +85,7 @@
         .influencer-section ul li { margin-bottom: 5px; }
         .btn-influencer { background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045); color: white; border: none; padding: 12px 20px; border-radius: 30px; font-size: 1rem; font-weight: bold; cursor: pointer; width: 100%; box-shadow: 0 4px 8px rgba(0,0,0,0.2); text-decoration: none; display: inline-block;}
 
-        /* 6. Owner Info & Contact */
+        /* 7. Owner Info & Contact */
         .owner-section { text-align: center; margin: 15px 10px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         .owner-section img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #2874f0; }
         .owner-section h3 { margin-top: 10px; font-size: 1.3rem; color: #212121; }
@@ -92,14 +106,14 @@
         .map-container { margin: 10px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         .map-container iframe { width: 100%; height: 200px; border: none; display: block; }
 
-        /* 7. Bottom Navigation */
+        /* 8. Bottom Navigation */
         .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 100; border-top: 1px solid #eee; }
         .nav-item { display: flex; flex-direction: column; align-items: center; color: #666; text-decoration: none; font-size: 0.65rem; position: relative; }
         .nav-item.active { color: #2874f0; font-weight: bold; }
         .nav-item span { font-size: 1.2rem; margin-bottom: 2px; }
         .cart-badge { position: absolute; top: -5px; right: 5px; background: red; color: white; font-size: 0.55rem; padding: 2px 5px; border-radius: 50%; font-weight: bold; display: none; }
 
-        /* 8. Popups & Modals */
+        /* 9. Popups & Modals */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
         .modal-box { background: white; width: 100%; max-width: 350px; border-radius: 10px; padding: 15px; text-align: center; position: relative; }
         .close-btn { position: absolute; top: 5px; right: 10px; font-size: 1.5rem; cursor: pointer; }
@@ -219,7 +233,34 @@
         </div>
     </div>
 
-    <!-- Influencer Problem Section (UPDATED HEADING) -->
+    <!-- CUSTOMER REVIEWS (RESTORED) -->
+    <div class="review-section">
+        <h3>⭐ Customer Reviews <button class="btn-see-all" onclick="openAllReviews()">See All (50)</button></h3>
+        <div class="review-item">
+            <div class="stars">★★★★★</div>
+            <div class="review-text">"Bahut accha maal hai aur delivery bhi samay par aayi. Paisa vasool!"</div>
+            <div class="reviewer-name">- राहुल (Khutar)</div>
+        </div>
+        <div class="review-item">
+            <div class="stars">★★★★★</div>
+            <div class="review-text">"Maine 2 cup set order kiye the, quality bahut badhiya hai. Paise ki puri value."</div>
+            <div class="reviewer-name">- प्रिया (Shahjahanpur)</div>
+        </div>
+        <div class="review-item">
+            <div class="stars">★★★★☆</div>
+            <div class="review-text">"Dukaan ka behavior bahut accha hai. Sab kuch 99 me milta hai, bahut sasta!"</div>
+            <div class="reviewer-name">- अमित (Narotha)</div>
+        </div>
+    </div>
+
+    <!-- ALL 50 REVIEWS MODAL -->
+    <div class="all-reviews-modal" id="allReviewsModal">
+        <button class="close-all-reviews" onclick="closeAllReviews()">Close X</button>
+        <h2 style="text-align: center; margin-bottom: 20px; color: #2874f0;">All Customer Reviews (50)</h2>
+        <div id="allReviewsList" style="max-width: 600px; margin: 0 auto;"></div>
+    </div>
+
+    <!-- Influencer Section (Heading Changed to Problem) -->
     <div class="influencer-section">
         <h2>🤝 Influencer Problem</h2>
         <p>
@@ -326,20 +367,69 @@
     </div>
 
     <script>
+        // --- 50 Fake Reviews Generator Data ---
+        const maleNames = ["Rahul", "Amit", "Vikas", "Rohit", "Suresh", "Anil", "Deepak", "Manish", "Rajesh", "Pankaj"];
+        const femaleNames = ["Priya", "Neha", "Pooja", "Anjali", "Kavita", "Sneha", "Ritu", "Meena", "Shalini", "Divya"];
+        const cities = ["Khutar", "Shahjahanpur", "Narotha", "Lucknow", "Bareilly", "Sitapur", "Pilibhit", "Lakhimpur"];
+        const reviewTexts = [
+            "Quality bahut acchi hai, paise vasool!",
+            "Delivery time par aayi, main khush hoon.",
+            "Is daam me itna accha product milna mushkil hai.",
+            "Maine apni behen ko gift diya, use bahut pasand aaya.",
+            "Packaging bahut acchi thi, kuch damage nahi hua.",
+            "Dukaan wale bhaiya ka vyavhaar bahut accha hai.",
+            "Mera pehla order tha, bilkul satisfied hoon.",
+            "Photos jaisa hi saman mila, dhanyawad!",
+            "Bachhon ke liye best gift hai.",
+            "Ghar ke liye sasta aur tikau saman."
+        ];
+
+        let allReviewsHTML = '';
+        
+        for (let i = 0; i < 50; i++) {
+            let name = "";
+            let isFemale = (i % 2 === 0 || i === 3 || i === 7);
+            
+            if (isFemale) {
+                name = femaleNames[i % femaleNames.length];
+            } else {
+                name = maleNames[i % maleNames.length];
+            }
+            
+            let city = cities[i % cities.length];
+            let text = reviewTexts[i % reviewTexts.length];
+            let stars = i % 5 === 0 ? "★★★★☆" : "★★★★★";
+
+            allReviewsHTML += `
+                <div class="review-item">
+                    <div class="stars">${stars}</div>
+                    <div class="review-text">"${text}"</div>
+                    <div class="reviewer-name">- ${name} (${city})</div>
+                </div>
+            `;
+        }
+
+        document.getElementById('allReviewsList').innerHTML = allReviewsHTML;
+
+        function openAllReviews() {
+            document.getElementById('allReviewsModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAllReviews() {
+            document.getElementById('allReviewsModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
         // --- Dynamic Greeting Logic ---
         function updateGreeting() {
             let hour = new Date().getHours();
             let greeting = "";
             
-            if (hour >= 5 && hour < 12) {
-                greeting = "Good Morning ☀️,";
-            } else if (hour >= 12 && hour < 17) {
-                greeting = "Good Afternoon 🌤️,";
-            } else if (hour >= 17 && hour < 21) {
-                greeting = "Good Evening 🌆,";
-            } else {
-                greeting = "Namaste ji 🙏,";
-            }
+            if (hour >= 5 && hour < 12) { greeting = "Good Morning ☀️,"; }
+            else if (hour >= 12 && hour < 17) { greeting = "Good Afternoon 🌤️,"; }
+            else if (hour >= 17 && hour < 21) { greeting = "Good Evening 🌆,"; }
+            else { greeting = "Namaste ji 🙏,"; }
             
             document.getElementById('greeting-text').innerText = greeting + " looking for these?";
         }
