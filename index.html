@@ -5,480 +5,450 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>99 Shopping Mall - Online Shopping</title>
     
-    <!-- PWA / App Settings -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2874f0">
-    <link rel="apple-touch-icon" href="logo.png">
-    <meta name="apple-mobile-web-app-capable" content="yes">
     
     <style>
-        /* Modern E-commerce Style CSS */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: #f1f3f6; color: #212121; padding-bottom: 70px; }
+        body { background-color: #f1f3f6; color: #212121; padding-bottom: 65px; }
         
-        /* Header & Search */
-        .header { background: linear-gradient(90deg, #2874f0, #0056b3); color: white; padding: 12px 15px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .header h1 { font-size: 1.2rem; font-weight: 600; font-style: italic; }
-        .search-container { background: #fff; margin: 10px; border-radius: 4px; display: flex; align-items: center; padding: 0 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-        .search-container input { width: 100%; padding: 10px; border: none; outline: none; font-size: 0.9rem; }
+        /* 1. Header */
+        .flipkart-header { background: #2874f0; padding: 10px 15px 12px 15px; display: flex; flex-direction: column; gap: 12px; }
+        .top-logos { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .logo-box { background: #ffcc00; padding: 5px 12px; border-radius: 8px; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .logo-box h1 { color: #2874f0; font-size: 1.1rem; font-style: italic; font-weight: 900; letter-spacing: -0.5px; }
+        .logo-box .plus { color: #f59e0b; font-size: 0.75rem; font-weight: bold; }
+        .white-box { background: white; padding: 5px 10px; border-radius: 8px; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem; font-weight: bold; color: #2874f0; cursor: pointer; }
+        .white-box .icon { font-size: 1rem; }
+
+        /* Search Box */
+        .search-box { background: white; display: flex; align-items: center; padding: 8px 12px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .search-box span { color: #888; margin-right: 10px; font-size: 1.1rem; }
+        .search-box input { border: none; outline: none; width: 100%; font-size: 0.9rem; color: #333; }
         
-        /* Filter & Sort Bar */
-        .filter-bar { display: flex; gap: 10px; margin: 0 10px 10px 10px; overflow-x: auto; padding-bottom: 5px; }
-        .filter-btn { background: #fff; border: 1px solid #ddd; padding: 5px 12px; border-radius: 15px; font-size: 0.8rem; white-space: nowrap; cursor: pointer; }
-        .filter-btn.active { background: #2874f0; color: white; border-color: #2874f0; }
+        /* Icon Row */
+        .icon-row { display: flex; justify-content: space-around; background: white; padding: 10px 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 10px; overflow-x: auto; }
+        .icon-item { display: flex; flex-direction: column; align-items: center; min-width: 60px; cursor: pointer; }
+        .icon-item span { font-size: 1.5rem; margin-bottom: 5px; }
+        .icon-item p { font-size: 0.7rem; font-weight: 600; color: #333; }
 
-        /* Banner */
-        .slider-wrapper { padding: 10px; display: flex; justify-content: center; }
-        .slider-container { width: 100%; max-width: 800px; overflow: hidden; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); background: #fff; }
-        .slider { display: flex; width: 300%; animation: slide 12s infinite; }
-        .slider img { width: 33.3333%; height: 250px; object-fit: contain; }
-        @keyframes slide { 0%, 30% { margin-left: 0%; } 33%, 63% { margin-left: -100%; } 66%, 96% { margin-left: -200%; } 100% { margin-left: 0%; } }
+        /* 2. Banner */
+        .banner-container { margin: 0 10px 10px 10px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: relative; }
+        .banner-container img { width: 100%; height: 160px; object-fit: cover; display: block; }
+        .banner-dots { position: absolute; bottom: 5px; width: 100%; display: flex; justify-content: center; gap: 5px; }
+        .dot { width: 6px; height: 6px; background: rgba(255,255,255,0.6); border-radius: 50%; }
+        .dot.active { background: white; width: 16px; border-radius: 3px; }
 
-        /* Delivery Info */
-        .delivery-banner { background: #fff3e0; color: #e65100; padding: 12px; text-align: center; font-size: 0.9rem; font-weight: bold; margin: 0 10px 10px 10px; border-radius: 4px; border-left: 5px solid #e65100; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        /* 3. Red Special Section */
+        .special-section { background: linear-gradient(135deg, #e53935, #c62828); border-radius: 10px; margin: 0 10px 15px 10px; padding: 15px; color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        .special-section h3 { font-size: 1.1rem; margin-bottom: 10px; font-weight: bold; }
+        .special-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
+        .special-scroll::-webkit-scrollbar { display: none; }
+        .special-card { background: white; min-width: 120px; border-radius: 8px; padding: 8px; text-align: center; color: #333; cursor: pointer; }
+        .special-card img { width: 100%; height: 90px; object-fit: contain; }
+        .special-card p { font-size: 0.75rem; font-weight: 500; margin-top: 5px; text-align: left; }
 
-        /* Section Titles */
-        .section-header { display: flex; justify-content: space-between; align-items: center; margin: 15px 10px 5px 10px; padding: 5px 0; }
-        .section-header h2 { font-size: 1.1rem; color: #212121; }
+        /* 4. Products Grid */
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 10px; }
+        .card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; flex-direction: column; position: relative; }
+        .card-img { position: relative; width: 100%; height: 150px; padding: 10px; cursor: pointer; border-bottom: 1px solid #f0f0f0; }
+        .card-img img { width: 100%; height: 100%; object-fit: contain; }
+        .tag { position: absolute; top: 5px; left: 5px; background: #388e3c; color: white; font-size: 0.6rem; padding: 2px 5px; border-radius: 2px; font-weight: bold; }
+        .wishlist { position: absolute; top: 5px; right: 5px; font-size: 1.1rem; color: #ccc; background: none; border: none; cursor: pointer; }
+        .card-info { padding: 8px; }
+        .card-info h4 { font-size: 0.8rem; color: #333; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .price-row { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; }
+        .price { font-weight: bold; font-size: 1rem; color: #212121; }
+        .mrp { color: #888; text-decoration: line-through; font-size: 0.7rem; }
+        .off { color: #388e3c; font-size: 0.7rem; font-weight: bold; }
+        .add-btn { background: #ff9f00; color: white; border: none; padding: 6px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; width: 100%; cursor: pointer; }
 
-        /* Products Grid */
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; padding: 10px; }
-        .product-card { background: white; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; padding-bottom: 10px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
-        .product-card .img-container { position: relative; width: 100%; height: 160px; padding: 10px; border-bottom: 1px solid #f0f0f0; cursor: pointer; }
-        .product-card img { max-width: 100%; max-height: 100%; object-fit: contain; }
-        .tag { position: absolute; top: 8px; left: 8px; background: #388e3c; color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 2px; font-weight: bold; }
-        
-        /* Wishlist Heart */
-        .wishlist-btn { position: absolute; top: 8px; right: 8px; font-size: 1.2rem; cursor: pointer; color: #ccc; background: transparent; border: none; }
-        .wishlist-btn.active { color: red; }
+        /* 5. Influencer Problem Section (Updated Heading) */
+        .influencer-section { background: linear-gradient(135deg, #f3e5f5, #e1bee7); border: 2px dashed #8e24aa; border-radius: 10px; margin: 15px 10px; padding: 20px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .influencer-section h2 { color: #6a1b9a; font-size: 1.3rem; margin-bottom: 10px; }
+        .influencer-section p { font-size: 0.9rem; color: #333; margin-bottom: 10px; line-height: 1.6; text-align: left;}
+        .influencer-section ul { text-align: left; font-size: 0.85rem; color: #444; margin-bottom: 15px; padding-left: 20px; }
+        .influencer-section ul li { margin-bottom: 5px; }
+        .btn-influencer { background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045); color: white; border: none; padding: 12px 20px; border-radius: 30px; font-size: 1rem; font-weight: bold; cursor: pointer; width: 100%; box-shadow: 0 4px 8px rgba(0,0,0,0.2); text-decoration: none; display: inline-block;}
 
-        .product-card h4 { margin: 8px 8px 4px 8px; font-size: 0.85rem; text-align: left; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.4em; }
-        .price-row { display: flex; align-items: center; gap: 5px; padding: 0 8px; margin-bottom: 8px;}
-        .price { font-weight: bold; font-size: 1.1rem; }
-        .mrp { color: #878787; text-decoration: line-through; font-size: 0.75rem; }
-        .discount { color: #388e3c; font-size: 0.75rem; font-weight: bold; }
-        
-        .btn-cart { background-color: #ff9f00; color: white; border: none; padding: 8px; border-radius: 2px; font-size: 0.85rem; font-weight: bold; width: 90%; margin: 0 auto; cursor: pointer; display: block; }
-        .btn-cart:hover { background-color: #fb641b; }
-
-        /* Reviews Section */
-        .review-section { background: #fff; margin: 10px; padding: 15px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-        .review-section h3 { font-size: 1rem; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
-        .review-item { border-bottom: 1px solid #f5f5f5; padding: 10px 0; }
-        .review-item:last-child { border-bottom: none; }
-        .stars { color: #ff9f00; font-size: 0.9rem; margin-bottom: 5px; }
-        .review-text { font-size: 0.85rem; color: #555; }
-        .reviewer-name { font-size: 0.75rem; color: #878787; margin-top: 5px; font-weight: bold; }
-
-        /* Modal */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
-        .modal-content { background: white; width: 100%; max-width: 500px; border-radius: 8px; padding: 20px; text-align: center; position: relative; max-height: 90vh; overflow-y: auto; }
-        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #333; }
-        .modal-content img { max-width: 100%; height: 250px; object-fit: contain; margin-bottom: 15px; }
-        .modal-content h2 { font-size: 1.2rem; margin-bottom: 10px; }
-        .modal-content .price-row { justify-content: center; font-size: 1.2rem; margin-bottom: 15px; }
-        .btn-wa-order { background-color: #25D366; color: white; padding: 12px; border-radius: 4px; text-decoration: none; font-weight: bold; display: block; margin-top: 15px; }
-        .upi-info { background: #f0f5ff; padding: 10px; border-radius: 4px; margin-top: 10px; font-size: 0.9rem; color: #2874f0; font-weight: bold; }
-
-        /* Cart Popup */
-        .cart-popup { display: none; position: fixed; bottom: 70px; left: 10px; right: 10px; background: #fff; box-shadow: 0 -2px 10px rgba(0,0,0,0.2); border-radius: 8px; padding: 15px; z-index: 99; }
-        .cart-popup h3 { font-size: 1rem; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
-        .cart-item { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; }
-        .cart-total { font-weight: bold; margin-top: 10px; display: flex; justify-content: space-between; }
-        .btn-checkout { background: #25D366; color: white; text-decoration: none; padding: 10px; border-radius: 4px; display: block; text-align: center; margin-top: 10px; font-weight: bold; }
-
-        /* Bottom Nav */
-        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: #fff; display: flex; justify-content: space-around; padding: 8px 0; box-shadow: 0 -1px 5px rgba(0,0,0,0.1); z-index: 100; }
-        .nav-item { text-align: center; color: #878787; font-size: 0.7rem; text-decoration: none; display: flex; flex-direction: column; align-items: center; position: relative; }
-        .nav-item.active { color: #2874f0; }
-        .nav-icon { font-size: 1.3rem; margin-bottom: 2px; }
-        .cart-count { position: absolute; top: -5px; right: 15px; background: red; color: white; font-size: 0.6rem; padding: 2px 5px; border-radius: 50%; font-weight: bold; display: none; }
-
-        /* Owner, Map & Footer */
-        .owner-section { text-align: center; margin: 15px 10px; background: #fff; padding: 20px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        /* 6. Owner Info & Contact */
+        .owner-section { text-align: center; margin: 15px 10px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         .owner-section img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #2874f0; }
-        .owner-section h3 { margin-top: 10px; font-size: 1.3rem; }
+        .owner-section h3 { margin-top: 10px; font-size: 1.3rem; color: #212121; }
+        .owner-section p { font-size: 0.85rem; color: #666; }
         
-        .map-container { margin: 10px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        .map-container iframe { width: 100%; height: 200px; border: none; display: block; }
-        
-        .info-box { background: #172337; color: white; padding: 20px; margin: 10px; border-radius: 4px; text-align: center; }
-        .info-box h3 { margin-bottom: 10px; font-size: 1rem; }
-        .info-box p { font-size: 0.85rem; color: #bdc1c6; margin: 5px 0; }
+        .info-box { background: #172337; color: white; padding: 20px; margin: 10px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .info-box h3 { color: #fff; margin-bottom: 10px; font-size: 1.1rem; }
+        .info-box p { margin: 5px 0; font-size: 0.85rem; color: #bdc1c6; }
         
         .btn-container { display: flex; justify-content: center; gap: 10px; margin: 10px; flex-wrap: wrap; }
-        .btn { padding: 10px; border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 48%; }
-        .btn-group { background-color: #000; color: white; }
-        .btn-channel { background-color: #128C7E; color: white; }
+        .btn { padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 48%; color: white;}
+        .btn-group { background-color: #000; }
+        .btn-channel { background-color: #128C7E; }
 
         .social-links { text-align: center; margin: 20px 0; }
         .social-links a { text-decoration: none; font-size: 1.8rem; margin: 0 10px; }
+
+        .map-container { margin: 10px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .map-container iframe { width: 100%; height: 200px; border: none; display: block; }
+
+        /* 7. Bottom Navigation */
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 100; border-top: 1px solid #eee; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #666; text-decoration: none; font-size: 0.65rem; position: relative; }
+        .nav-item.active { color: #2874f0; font-weight: bold; }
+        .nav-item span { font-size: 1.2rem; margin-bottom: 2px; }
+        .cart-badge { position: absolute; top: -5px; right: 5px; background: red; color: white; font-size: 0.55rem; padding: 2px 5px; border-radius: 50%; font-weight: bold; display: none; }
+
+        /* 8. Popups & Modals */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
+        .modal-box { background: white; width: 100%; max-width: 350px; border-radius: 10px; padding: 15px; text-align: center; position: relative; }
+        .close-btn { position: absolute; top: 5px; right: 10px; font-size: 1.5rem; cursor: pointer; }
+        .modal-box img { height: 180px; object-fit: contain; width: 100%; margin-bottom: 10px; }
         
-        footer { background: #172337; color: #878787; text-align: center; padding: 15px; font-size: 0.8rem; }
+        .cart-popup { display: none; position: fixed; bottom: 65px; left: 10px; right: 10px; background: white; border-radius: 8px; padding: 15px; box-shadow: 0 -2px 10px rgba(0,0,0,0.2); z-index: 99; }
+        .cart-item { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; }
+        .total-row { display: flex; justify-content: space-between; font-weight: bold; margin-top: 10px; border-top: 1px solid #ddd; padding-top: 10px; }
+        .btn-checkout { background: #25D366; color: white; text-align: center; display: block; padding: 10px; border-radius: 4px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+
+        .checkout-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; padding: 15px; }
+        .checkout-box { background: white; width: 100%; max-width: 400px; border-radius: 10px; padding: 20px; position: relative; max-height: 90vh; overflow-y: auto; }
+        .checkout-box h2 { text-align: center; margin-bottom: 15px; color: #2874f0; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 5px; color: #333; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 0.9rem; }
+        .form-group input:focus { outline: none; border-color: #2874f0; }
+        .btn-submit-order { background: #25D366; color: white; border: none; width: 100%; padding: 12px; border-radius: 4px; font-size: 1rem; font-weight: bold; margin-top: 10px; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>99 Shopping Mall</h1>
-        <span style="font-size: 0.75rem; background: #ff9f00; padding: 3px 8px; border-radius: 4px; font-weight: bold;">Explore</span>
+    <!-- Header -->
+    <div class="flipkart-header">
+        <div class="top-logos">
+            <div class="logo-box">
+                <h1>99 Mall</h1> <span class="plus">Explore ✨</span>
+            </div>
+            <div class="white-box" onclick="window.open('https://www.instagram.com/drdineshbala', '_blank')">
+                <span class="icon">📸</span> Social Media
+            </div>
+            <div class="white-box"><span class="icon">🛍️</span> Value 365</div>
+        </div>
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="laptops, t-shirts..." onkeyup="searchProducts()">
+            <span style="color: #2874f0;">🎤</span>
+        </div>
     </div>
 
-    <div class="search-container">
-        <span style="color:#878787; margin-right:5px;">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search for products..." onkeyup="filterAndSort()">
-    </div>
-
-    <!-- Filter / Sort Bar -->
-    <div class="filter-bar">
-        <button class="filter-btn active" onclick="setSort('default', this)">All Products</button>
-        <button class="filter-btn" onclick="setSort('low', this)">Price: Low to High</button>
-        <button class="filter-btn" onclick="setSort('high', this)">Price: High to Low</button>
-        <button class="filter-btn" onclick="setSort('wishlist', this)">❤️ Wishlist</button>
+    <!-- Categories -->
+    <div class="icon-row">
+        <div class="icon-item"><span>👕</span><p>Fashion</p></div>
+        <div class="icon-item"><span>📱</span><p>Mobiles</p></div>
+        <div class="icon-item"><span>💻</span><p>Electronics</p></div>
+        <div class="icon-item"><span>🧴</span><p>Beauty</p></div>
+        <div class="icon-item"><span>🛋️</span><p>Home</p></div>
     </div>
 
     <!-- Banner -->
-    <div class="slider-wrapper">
-        <div class="slider-container">
-            <div class="slider">
-                <img src="banner.jpg" alt="Banner 1">
-                <img src="logo.png" alt="Banner 2">
-                <img src="banner.jpg" alt="Banner 3">
-            </div>
+    <div class="banner-container">
+        <img src="banner.jpg" alt="Banner">
+        <div class="banner-dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
         </div>
     </div>
 
-    <div class="delivery-banner">
-        🛍️ <strong>Home Delivery:</strong> Min order ₹500. (10 KM ke andar ₹50 Delivery Charge)
-    </div>
-
-    <!-- NEW ARRIVALS SECTION -->
-    <div class="section-header">
-        <h2>🔥 New Arrivals</h2>
-    </div>
-    <div class="product-grid">
-        <div class="product-card" data-name="New Sarbat Set" data-price="149">
-            <div class="img-container" onclick="openModal('Sarbat-set.jpg', 'नया सरबत सेट', '149', '299')">
-                <span class="tag" style="background:#fb641b;">New</span>
-                <button class="wishlist-btn" onclick="toggleWishlist(event, this, 'नया सरबत सेट')">♥</button>
-                <img src="Sarbat-set.jpg" alt="New Sarbat Set">
-            </div>
-            <h4>नया सरबत सेट</h4>
-            <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="discount">50% off</span></div>
-            <button class="btn-cart" onclick="addToCart('नया सरबत सेट', 149)">Add to Cart</button>
+    <!-- Red Special Section -->
+    <div class="special-section">
+        <h3 id="greeting-text">Namaste ji, looking for these?</h3>
+        <div class="special-scroll">
+            <div class="special-card" onclick="openModal('Cup-set.jpg', 'कप सेट', 149, 299)"><img src="Cup-set.jpg"><p>Cup Set</p></div>
+            <div class="special-card" onclick="openModal('Sarbat-set.jpg', 'सरबत सेट', 149, 299)"><img src="Sarbat-set.jpg"><p>Sarbat Set</p></div>
+            <div class="special-card" onclick="openModal('Gift-set.jpg', 'गिफ्ट सेट', 149, 299)"><img src="Gift-set.jpg"><p>Gift Set</p></div>
         </div>
     </div>
 
-    <!-- ALL PRODUCTS SECTION -->
-    <div class="section-header">
-        <h2>Top Offers (₹99)</h2>
-    </div>
-    
-    <div class="product-grid" id="productGrid">
-        <!-- Baby-chair1 -->
-        <div class="product-card" data-name="बेबी चेयर 1" data-price="99">
-            <div class="img-container" onclick="openModal('Baby-chair1.jpg', 'बेबी चेयर 1', '99', '199')">
+    <!-- Products Grid -->
+    <div class="grid" id="productGrid">
+        <div class="card product-item" data-name="baby chair">
+            <div class="card-img" onclick="openModal('Baby-chair1.jpg', 'बेबी चेयर', 99, 199)">
                 <span class="tag">Bestseller</span>
-                <button class="wishlist-btn" onclick="toggleWishlist(event, this, 'बेबी चेयर 1')">♥</button>
-                <img src="Baby-chair1.jpg" alt="Baby Chair 1">
+                <button class="wishlist">♥</button>
+                <img src="Baby-chair1.jpg">
             </div>
-            <h4>बेबी चेयर 1</h4>
-            <div class="price-row"><span class="price">₹99</span><span class="mrp">₹199</span><span class="discount">50% off</span></div>
-            <button class="btn-cart" onclick="addToCart('बेबी चेयर 1', 99)">Add to Cart</button>
+            <div class="card-info">
+                <h4>बेबी चेयर</h4>
+                <div class="price-row"><span class="price">₹99</span><span class="mrp">₹199</span><span class="off">50% off</span></div>
+                <button class="add-btn" onclick="addToCart('बेबी चेयर', 99)">Add to Cart</button>
+            </div>
         </div>
-
-        <!-- Baby-chair2 -->
-        <div class="product-card" data-name="बेबी चेयर 2" data-price="99">
-            <div class="img-container" onclick="openModal('Baby-chair2.jpg', 'बेबी चेयर 2', '99', '199')">
-                <button class="wishlist-btn" onclick="toggleWishlist(event, this, 'बेबी चेयर 2')">♥</button>
-                <img src="Baby-chair2.jpg" alt="Baby Chair 2">
+        <div class="card product-item" data-name="cup set">
+            <div class="card-img" onclick="openModal('Cup-set.jpg', 'कप सेट', 149, 299)">
+                <span class="tag" style="background:#ff5722;">Trending</span>
+                <button class="wishlist">♥</button>
+                <img src="Cup-set.jpg">
             </div>
-            <h4>बेबी चेयर 2</h4>
-            <div class="price-row"><span class="price">₹99</span><span class="mrp">₹199</span><span class="discount">50% off</span></div>
-            <button class="btn-cart" onclick="addToCart('बेबी चेयर 2', 99)">Add to Cart</button>
+            <div class="card-info">
+                <h4>कप सेट</h4>
+                <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
+                <button class="add-btn" onclick="addToCart('कप सेट', 149)">Add to Cart</button>
+            </div>
         </div>
-
-        <!-- Soop -->
-        <div class="product-card" data-name="सूप" data-price="99">
-            <div class="img-container" onclick="openModal('Soop.jpg', 'सूप', '99', '199')">
-                <button class="wishlist-btn" onclick="toggleWishlist(event, this, 'सूप')">♥</button>
-                <img src="Soop.jpg" alt="Soop">
+        <div class="card product-item" data-name="gift set">
+            <div class="card-img" onclick="openModal('Gift-set.jpg', 'गिफ्ट सेट', 149, 299)">
+                <button class="wishlist">♥</button>
+                <img src="Gift-set.jpg">
             </div>
-            <h4>सूप</h4>
-            <div class="price-row"><span class="price">₹99</span><span class="mrp">₹199</span><span class="discount">50% off</span></div>
-            <button class="btn-cart" onclick="addToCart('सूप', 99)">Add to Cart</button>
+            <div class="card-info">
+                <h4>गिफ्ट सेट</h4>
+                <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
+                <button class="add-btn" onclick="addToCart('गिफ्ट सेट', 149)">Add to Cart</button>
+            </div>
+        </div>
+        <div class="card product-item" data-name="sarbat set">
+            <div class="card-img" onclick="openModal('Sarbat-set.jpg', 'सरबत सेट', 149, 299)">
+                <button class="wishlist">♥</button>
+                <img src="Sarbat-set.jpg">
+            </div>
+            <div class="card-info">
+                <h4>सरबत सेट</h4>
+                <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
+                <button class="add-btn" onclick="addToCart('सरबत सेट', 149)">Add to Cart</button>
+            </div>
         </div>
     </div>
 
-    <!-- PREMIUM PRODUCTS (₹149) -->
-    <div class="section-header">
-        <h2>Premium Collection (₹149)</h2>
-    </div>
-    
-    <div class="product-grid">
-        <!-- Sarbat-set -->
-        <div class="product-card" data-name="सरबत सेट" data-price="149">
-            <div class="img-container" onclick="openModal('Sarbat-set.jpg', 'सरबत सेट', '149', '299')">
-                <span class="tag" style="background:#fb641b;">Trending</span>
-                <button class="wishlist-btn" onclick="toggleWishlist(event, this, 'सरबत सेट')">♥</button>
-                <img src="Sarbat-set.jpg" alt="Sarbat Set">
-            </div>
-            <h4>सरबत सेट</h4>
-            <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="discount">50% off</span></div>
-            <button class="btn-cart" onclick="addToCart('सरबत सेट', 149)">Add to Cart</button>
-        </div>
-
-        <!-- Gift-set -->
-        <div class="product-card" data-name="गिफ्ट सेट" data-price="149">
-            <div class="img-container" onclick="openModal('Gift-set.jpg', 'गिफ्ट सेट', '149', '299')">
-                <button class="wishlist-btn" onclick="toggleWishlist(event, this, 'गिफ्ट सेट')">♥</button>
-                <img src="Gift-set.jpg" alt="Gift Set">
-            </div>
-            <h4>गिफ्ट सेट</h4>
-            <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="discount">50% off</span></div>
-            <button class="btn-cart" onclick="addToCart('गिफ्ट सेट', 149)">Add to Cart</button>
-        </div>
-
-        <!-- Cup-set -->
-        <div class="product-card" data-name="कप सेट" data-price="149">
-            <div class="img-container" onclick="openModal('Cup-set.jpg', 'कप सेट', '149', '299')">
-                <button class="wishlist-btn" onclick="toggleWishlist(event, this, 'कप सेट')">♥</button>
-                <img src="Cup-set.jpg" alt="Cup Set">
-            </div>
-            <h4>कप सेट</h4>
-            <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="discount">50% off</span></div>
-            <button class="btn-cart" onclick="addToCart('कप सेट', 149)">Add to Cart</button>
-        </div>
-
-        <!-- Stool-Printed -->
-        <div class="product-card" data-name="स्टूल प्रिंटेड" data-price="149">
-            <div class="img-container" onclick="openModal('Stool-Printed.jpg', 'स्टूल (प्रिंटेड)', '149', '299')">
-                <button class="wishlist-btn" onclick="toggleWishlist(event, this, 'स्टूल प्रिंटेड')">♥</button>
-                <img src="Stool-Printed.jpg" alt="Stool Printed">
-            </div>
-            <h4>स्टूल (प्रिंटेड)</h4>
-            <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="discount">50% off</span></div>
-            <button class="btn-cart" onclick="addToCart('स्टूल प्रिंटेड', 149)">Add to Cart</button>
-        </div>
-
-        <!-- Stool -->
-        <div class="product-card" data-name="स्टूल" data-price="149">
-            <div class="img-container" onclick="openModal('Stool.jpg', 'स्टूल', '149', '299')">
-                <button class="wishlist-btn" onclick="toggleWishlist(event, this, 'स्टूल')">♥</button>
-                <img src="Stool.jpg" alt="Stool">
-            </div>
-            <h4>स्टूल</h4>
-            <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="discount">50% off</span></div>
-            <button class="btn-cart" onclick="addToCart('स्टूल', 149)">Add to Cart</button>
-        </div>
+    <!-- Influencer Problem Section (UPDATED HEADING) -->
+    <div class="influencer-section">
+        <h2>🤝 Influencer Problem</h2>
+        <p>
+            Kya aap ek Content Creator ya Influencer hain? Hum aapka swagat karte hain! 🤩<br>
+            Humari dukaan <b>99 Shopping Mall</b> ke saath mil kar apni audience ko special offers aur sasta saman pahunchayein.
+        </p>
+        <ul>
+            <li>📍 <b>Visit Our Shop:</b> Apni video shoot karne ke liye hamari dukaan par aayein.</li>
+            <li>🎥 <b>Make a Video/Reel:</b> Dukaan ke products aur offers ke baare me video banayein.</li>
+            <li>🏷️ <b>Tag & Collaborate:</b> Video ko apne Instagram/Facebook par upload karein aur humare handle <b>@99shoppingmall</b> ko tag karein.</li>
+            <li>🎁 <b>Get Rewards:</b> Achhi performance wali video par aapko humari taraf se <b>Special Gift</b> diya jayega!</li>
+        </ul>
+        <a href="https://wa.me/918187994033?text=Namaste,%20main%20ek%20influencer%20hoon%20aur%2099%20Shopping%20Mall%20ke%20saath%20collaborate%20karna%20chahta%20hoon.%20Mera%20profile%20dekhein:%20" class="btn-influencer" target="_blank">
+            Apply for Collaboration
+        </a>
     </div>
 
-    <!-- CUSTOMER REVIEWS -->
-    <div class="review-section">
-        <h3>⭐ Customer Reviews</h3>
-        <div class="review-item">
-            <div class="stars">★★★★★</div>
-            <div class="review-text">"Bahut accha maal hai aur delivery bhi samay par aayi. Paisa vasool!"</div>
-            <div class="reviewer-name">- राहुल (Khutar)</div>
-        </div>
-        <div class="review-item">
-            <div class="stars">★★★★☆</div>
-            <div class="review-text">"Maine 2 cup set order kiye the, quality bahut badhiya hai. Paise ki puri value."</div>
-            <div class="reviewer-name">- प्रिया (Shahjahanpur)</div>
-        </div>
-        <div class="review-item">
-            <div class="stars">★★★★★</div>
-            <div class="review-text">"Dukaan ka behavior bahut accha hai. Sab kuch 99 me milta hai, bahut sasta!"</div>
-            <div class="reviewer-name">- अमित (Narotha)</div>
-        </div>
-    </div>
-
-    <!-- GOOGLE MAPS LOCATION -->
-    <div class="section-header">
-        <h2>📍 Our Location</h2>
-    </div>
-    <div class="map-container">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3522.318521879306!2d80.06255731503096!3d28.08391658258449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDA1JzAyLjEiTiA4MMKwMDMnNTIuOSJF!5e0!3m2!1sen!2sin!4v1625000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
-    </div>
-
-    <!-- Product Modal -->
-    <div class="modal-overlay" id="productModal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="closeModal()">&times;</span>
-            <img id="modalImg" src="" alt="Product">
-            <h2 id="modalTitle"></h2>
-            <div class="price-row"><span class="price" id="modalPrice"></span><span class="mrp" id="modalMrp"></span></div>
-            <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">High quality product. Cash on delivery available.</p>
-            
-            <div class="upi-info">
-                📲 Pay via UPI: <br> <strong>8187994033@upi</strong>
-                <br><small>(Order karne ke baad screenshot bhejein)</small>
-            </div>
-
-            <a id="modalWaLink" href="#" class="btn-wa-order" target="_blank">Order on WhatsApp</a>
-        </div>
-    </div>
-
-    <!-- Cart Popup -->
-    <div class="cart-popup" id="cartPopup">
-        <h3>🛒 Your Cart</h3>
-        <div id="cartItemsList"></div>
-        <div class="cart-total"><span>Total:</span> <span id="cartTotalPrice">₹0</span></div>
-        <a href="#" id="checkoutBtn" class="btn-checkout" target="_blank">Checkout on WhatsApp</a>
-    </div>
-
-    <!-- Owner / Logo Section -->
+    <!-- OWNER & CONTACT SECTION -->
     <div class="owner-section">
         <img src="logo.png" alt="Dinesh Kumar">
         <h3>Dinesh Kumar</h3>
         <p>Owner, 99 Shopping Mall</p>
     </div>
 
-    <!-- Contact Info -->
     <div class="info-box">
         <h3>Contact Us</h3>
         <p>📞 8187994033, 9140049968, 9565867852</p>
         <p style="margin-top: 10px;">📍 <strong>Address:</strong> बुद्धा पार्क के सामने ग्राम नरोठा देवीदास, खुटार शाहजहाँपुर</p>
     </div>
 
-    <!-- Join Links -->
     <div class="btn-container">
         <a href="https://chat.whatsapp.com/D2yPzJI1gE13Gurt0VpsNR?s=cl&p=a&iam=2" class="btn btn-group" target="_blank">👥 Join Group</a>
         <a href="https://whatsapp.com/channel/0029VbE3o2Y9hXF7tQH7QK3f" class="btn btn-channel" target="_blank">📢 Join Channel</a>
     </div>
 
-    <!-- Social Media Links -->
     <div class="social-links">
         <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Follow Us</p>
-        <a href="#">📸</a>
-        <a href="#">📘</a>
+        <a href="https://www.instagram.com/drdineshbala" target="_blank">📸</a>
+        <a href="#" target="_blank">📘</a>
         <a href="https://wa.me/918187994033">💬</a>
     </div>
 
-    <!-- Copyright Footer -->
-    <footer>
-        &copy; 2024 99 Shopping Mall. All Rights Reserved.
-    </footer>
+    <!-- Map -->
+    <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3522.318521879306!2d80.06255731503096!3d28.08391658258449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDA1JzAyLjEiTiA4MMKwMDMnNTIuOSJF!5e0!3m2!1sen!2sin!4v1625000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+    </div>
 
     <!-- Bottom Nav -->
     <div class="bottom-nav">
-        <a href="#" class="nav-item active"><span class="nav-icon">🏠</span>Home</a>
+        <a href="#" class="nav-item active"><span>🏠</span>Home</a>
+        <a href="#" class="nav-item"><span>🗂️</span>Categories</a>
         <a href="#" class="nav-item" onclick="toggleCart()">
-            <span class="nav-icon">🛒</span>Cart
-            <span class="cart-count" id="cartCount">0</span>
+            <span>🛒</span>Cart
+            <span class="cart-badge" id="cartBadge">0</span>
         </a>
-        <a href="tel:8187994033" class="nav-item"><span class="nav-icon">👤</span>Call Us</a>
+        <a href="tel:8187994033" class="nav-item"><span>👤</span>Account</a>
+    </div>
+
+    <!-- Cart Popup -->
+    <div class="cart-popup" id="cartPopup">
+        <h3 style="font-size: 1rem; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;">🛒 Your Cart</h3>
+        <div id="cartList"></div>
+        <div class="total-row"><span>Total:</span> <span id="cartTotal">₹0</span></div>
+        <button onclick="openCheckoutForm()" class="btn-checkout" style="border: none; width: 100%; cursor: pointer;">Proceed to Checkout</button>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <img id="modalImg" src="">
+            <h2 id="modalTitle" style="font-size: 1.1rem; margin-bottom: 5px;"></h2>
+            <div class="price-row" style="justify-content: center;">
+                <span class="price" id="modalPrice" style="font-size: 1.2rem;"></span>
+                <span class="mrp" id="modalMrp"></span>
+            </div>
+            <a id="modalWaLink" href="#" style="background: #25D366; color: white; text-decoration: none; padding: 10px; border-radius: 4px; font-weight: bold; display: block; margin-top: 15px; font-size: 0.9rem;" target="_blank">Order on WhatsApp</a>
+        </div>
+    </div>
+
+    <!-- Checkout Form -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-box">
+            <span class="close-btn" onclick="closeCheckoutForm()">&times;</span>
+            <h2>Delivery Details 🚚</h2>
+            <p style="text-align: center; font-size: 0.8rem; color: #666; margin-bottom: 15px;">Kripya apni details bharein taaki hum aapko order deliver kar sakein.</p>
+            
+            <form id="deliveryForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>Your Name (आपका नाम)</label>
+                    <input type="text" id="custName" placeholder="Ex: Dinesh Kumar" required>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number (मोबाइल नंबर)</label>
+                    <input type="tel" id="custMobile" placeholder="Ex: 9876543210" pattern="[0-9]{10}" title="10 digit mobile number daalein" required>
+                </div>
+                <div class="form-group">
+                    <label>Village/City & Address (गांव/शहर और पता)</label>
+                    <input type="text" id="custAddress" placeholder="Ex: Gram Narotha, Khutar" required>
+                </div>
+                <button type="submit" class="btn-submit-order">Order on WhatsApp</button>
+            </form>
+        </div>
     </div>
 
     <script>
-        // Search & Filter Logic
-        let currentSort = 'default';
-        function setSort(type, btn) {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            currentSort = type;
-            filterAndSort();
-        }
-
-        function filterAndSort() {
-            let input = document.getElementById('searchInput').value.toLowerCase();
-            let grids = document.querySelectorAll('.product-grid');
+        // --- Dynamic Greeting Logic ---
+        function updateGreeting() {
+            let hour = new Date().getHours();
+            let greeting = "";
             
-            grids.forEach(grid => {
-                let cards = Array.from(grid.getElementsByClassName('product-card'));
-                
-                cards.forEach(card => {
-                    let name = card.getAttribute('data-name').toLowerCase();
-                    let isWishlisted = card.querySelector('.wishlist-btn') ? card.querySelector('.wishlist-btn').classList.contains('active') : false;
-                    
-                    let matchSearch = name.includes(input);
-                    let matchFilter = (currentSort === 'wishlist') ? isWishlisted : true;
-
-                    if (matchSearch && matchFilter) {
-                        card.style.display = "flex";
-                    } else {
-                        card.style.display = "none";
-                    }
-                });
-
-                if (currentSort === 'low') {
-                    cards.sort((a, b) => parseInt(a.dataset.price) - parseInt(b.dataset.price));
-                } else if (currentSort === 'high') {
-                    cards.sort((a, b) => parseInt(b.dataset.price) - parseInt(a.dataset.price));
-                }
-                
-                cards.forEach(card => grid.appendChild(card));
-            });
-        }
-
-        // Wishlist Logic
-        function toggleWishlist(event, btn, productName) {
-            event.stopPropagation();
-            btn.classList.toggle('active');
-            if(btn.classList.contains('active')) {
-                alert(productName + ' added to Wishlist!');
+            if (hour >= 5 && hour < 12) {
+                greeting = "Good Morning ☀️,";
+            } else if (hour >= 12 && hour < 17) {
+                greeting = "Good Afternoon 🌤️,";
+            } else if (hour >= 17 && hour < 21) {
+                greeting = "Good Evening 🌆,";
             } else {
-                alert(productName + ' removed from Wishlist!');
+                greeting = "Namaste ji 🙏,";
+            }
+            
+            document.getElementById('greeting-text').innerText = greeting + " looking for these?";
+        }
+        window.onload = updateGreeting;
+
+        // --- Search Logic ---
+        function searchProducts() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let items = document.getElementsByClassName('product-item');
+            for (let i = 0; i < items.length; i++) {
+                let name = items[i].getAttribute('data-name').toLowerCase();
+                items[i].style.display = name.includes(input) ? "flex" : "none";
             }
         }
 
-        // Modal & Cart
+        // --- Modal Logic ---
         function openModal(img, title, price, mrp) {
             document.getElementById('modalImg').src = img;
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalPrice').innerText = '₹' + price;
             document.getElementById('modalMrp').innerText = '₹' + mrp;
             
-            let waText = `Namaste, mujhe ye product order karna hai: ${title} (₹${price})%0A%0A(Click to share Location): https://maps.google.com/?q=My+Location`;
-            document.getElementById('modalWaLink').href = `https://wa.me/918187994033?text=${waText}`;
-            
+            let msg = `Namaste, mujhe ye order karna hai: ${title} (₹${price})%0A%0A(Location share karein): https://maps.google.com/?q=My+Location`;
+            document.getElementById('modalWaLink').href = `https://wa.me/918187994033?text=${msg}`;
             document.getElementById('productModal').style.display = 'flex';
         }
+        function closeModal() { document.getElementById('productModal').style.display = 'none'; }
 
-        function closeModal() {
-            document.getElementById('productModal').style.display = 'none';
-        }
-
+        // --- Cart Logic ---
         let cart = [];
         let total = 0;
 
         function addToCart(name, price) {
             cart.push({ name: name, price: price });
             total += price;
-            updateCartUI();
+            updateCart();
             alert(name + ' added to cart!');
         }
 
-        function updateCartUI() {
-            let cartCount = document.getElementById('cartCount');
-            let cartItemsList = document.getElementById('cartItemsList');
-            let cartTotalPrice = document.getElementById('cartTotalPrice');
+        function updateCart() {
+            let badge = document.getElementById('cartBadge');
+            let list = document.getElementById('cartList');
+            let totalTxt = document.getElementById('cartTotal');
             
-            cartCount.innerText = cart.length;
-            cartCount.style.display = cart.length > 0 ? 'block' : 'none';
+            badge.innerText = cart.length;
+            badge.style.display = cart.length > 0 ? 'block' : 'none';
             
-            cartItemsList.innerHTML = '';
+            list.innerHTML = '';
             cart.forEach((item) => {
-                cartItemsList.innerHTML += `<div class="cart-item"><span>${item.name}</span> <span>₹${item.price}</span></div>`;
+                list.innerHTML += `<div class="cart-item"><span>${item.name}</span> <span>₹${item.price}</span></div>`;
             });
             
-            cartTotalPrice.innerText = '₹' + total;
-            updateCheckoutLink();
-        }
-
-        function updateCheckoutLink() {
-            if (cart.length === 0) return;
-            let text = "Namaste, mujhe ye saare products order karne hain:%0A%0A";
-            cart.forEach((item, index) => {
-                text += `${index + 1}. ${item.name} (₹${item.price})%0A`;
-            });
-            text += `%0A*Total Amount: ₹${total}*%0A%0A(Click to share Location): https://maps.google.com/?q=My+Location`;
-            document.getElementById('checkoutBtn').href = `https://wa.me/918187994033?text=${text}`;
+            totalTxt.innerText = '₹' + total;
         }
 
         function toggleCart() {
             let popup = document.getElementById('cartPopup');
             popup.style.display = popup.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // --- Wishlist Logic ---
+        document.querySelectorAll('.wishlist').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.style.color = this.style.color === 'red' ? '#ccc' : 'red';
+            });
+        });
+
+        // --- Checkout Form Logic ---
+        function openCheckoutForm() {
+            if (cart.length === 0) {
+                alert("Aapka cart khaali hai! Pehle kuch saman add karein.");
+                return;
+            }
+            document.getElementById('cartPopup').style.display = 'none';
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+
+        function closeCheckoutForm() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        function submitOrder(event) {
+            event.preventDefault(); 
+
+            let name = document.getElementById('custName').value;
+            let mobile = document.getElementById('custMobile').value;
+            let address = document.getElementById('custAddress').value;
+
+            let msg = `*NEW ORDER - 99 Shopping Mall*%0A%0A`;
+            msg += `*Customer Details:*%0A`;
+            msg += `Name: ${name}%0A`;
+            msg += `Mobile: ${mobile}%0A`;
+            msg += `Address: ${address}%0A%0A`;
+            
+            msg += `*Products Ordered:*%0A`;
+            cart.forEach((item, i) => {
+                msg += `${i+1}. ${item.name} (₹${item.price})%0A`;
+            });
+            
+            msg += `%0A*Total Amount: ₹${total}*%0A%0A`;
+            msg += `(Note: Home delivery ke liye min order ₹500, 10km ke andar ₹50 charge)`;
+
+            window.open(`https://wa.me/918187994033?text=${msg}`, '_blank');
+
+            cart = [];
+            total = 0;
+            updateCart();
+            closeCheckoutForm();
         }
     </script>
 </body>
