@@ -6,25 +6,50 @@
     <title>99 Shopping Mall - Online Shopping</title>
     
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#2874f0">
+    <meta name="theme-color" content="#000000">
     
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
         body { background-color: #f1f3f6; color: #212121; padding-bottom: 65px; }
         
-        /* 1. Header */
-        .flipkart-header { background: #2874f0; padding: 10px 15px 12px 15px; display: flex; flex-direction: column; gap: 12px; }
+        /* 1. SMOOTH LIVE SMOKE HEADER */
+        .flipkart-header { 
+            position: relative;
+            background-color: #000; 
+            padding: 12px 15px 15px 15px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        /* 3D Smoke Orbs */
+        .smoke-orb { position: absolute; border-radius: 50%; filter: blur(40px); opacity: 0.8; z-index: 0; }
+        .orb-pink { width: 250px; height: 250px; background: radial-gradient(circle, #ff007f 0%, rgba(255,0,127,0) 70%); top: -50px; left: -50px; animation: floatPink 8s ease-in-out infinite alternate; }
+        .orb-blue { width: 300px; height: 300px; background: radial-gradient(circle, #00e5ff 0%, rgba(0,229,255,0) 70%); bottom: -100px; right: -50px; animation: floatBlue 10s ease-in-out infinite alternate; }
+        .orb-purple { width: 200px; height: 200px; background: radial-gradient(circle, #9d00ff 0%, rgba(157,0,255,0) 70%); top: 50%; left: 40%; animation: floatPurple 7s ease-in-out infinite alternate; }
+
+        @keyframes floatPink { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, 40px) scale(1.3); } }
+        @keyframes floatBlue { 0% { transform: translate(0, 0) scale(1.2); } 100% { transform: translate(-80px, -50px) scale(0.9); } }
+        @keyframes floatPurple { 0% { transform: translate(0, 0) scale(0.8); } 100% { transform: translate(-50px, 60px) scale(1.2); } }
+
+        /* Content above smoke */
+        .top-logos, .search-box { position: relative; z-index: 10; }
+        
         .top-logos { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-        .logo-box { background: #ffcc00; padding: 5px 12px; border-radius: 8px; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .logo-box { background: #ffcc00; padding: 5px 12px; border-radius: 8px; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
         .logo-box h1 { color: #2874f0; font-size: 1.1rem; font-style: italic; font-weight: 900; letter-spacing: -0.5px; }
         .logo-box .plus { color: #f59e0b; font-size: 0.75rem; font-weight: bold; }
-        .white-box { background: white; padding: 5px 10px; border-radius: 8px; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-size: 0.8rem; font-weight: bold; color: #2874f0; cursor: pointer; }
+        
+        .white-box { background: rgba(255,255,255,0.95); padding: 5px 10px; border-radius: 8px; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); font-size: 0.8rem; font-weight: bold; color: #2874f0; cursor: pointer; }
         .white-box .icon { font-size: 1rem; }
 
         /* Search Box */
-        .search-box { background: white; display: flex; align-items: center; padding: 8px 12px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .search-box { background: rgba(255,255,255,0.95); display: flex; align-items: center; padding: 10px 12px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
         .search-box span { color: #888; margin-right: 10px; font-size: 1.1rem; }
-        .search-box input { border: none; outline: none; width: 100%; font-size: 0.9rem; color: #333; }
+        .search-box input { border: none; outline: none; width: 100%; font-size: 0.9rem; color: #333; background: transparent; }
         
         /* Icon Row */
         .icon-row { display: flex; justify-content: space-around; background: white; padding: 10px 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 10px; overflow-x: auto; }
@@ -63,7 +88,7 @@
         .off { color: #388e3c; font-size: 0.7rem; font-weight: bold; }
         .add-btn { background: #ff9f00; color: white; border: none; padding: 6px; border-radius: 4px; font-weight: bold; font-size: 0.75rem; width: 100%; cursor: pointer; }
 
-        /* 5. Customer Reviews Section (RESTORED) */
+        /* 5. Customer Reviews Section */
         .review-section { background: white; margin: 15px 10px; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
         .review-section h3 { font-size: 1.1rem; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
         .review-item { border-bottom: 1px solid #f5f5f5; padding: 10px 0; }
@@ -108,7 +133,7 @@
 
         /* 8. Bottom Navigation */
         .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 100; border-top: 1px solid #eee; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; color: #666; text-decoration: none; font-size: 0.65rem; position: relative; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #666; text-decoration: none; font-size: 0.65rem; position: relative; background: none; border: none; cursor: pointer; font-family: inherit; }
         .nav-item.active { color: #2874f0; font-weight: bold; }
         .nav-item span { font-size: 1.2rem; margin-bottom: 2px; }
         .cart-badge { position: absolute; top: -5px; right: 5px; background: red; color: white; font-size: 0.55rem; padding: 2px 5px; border-radius: 50%; font-weight: bold; display: none; }
@@ -136,31 +161,36 @@
 </head>
 <body>
 
-    <!-- Header -->
+    <!-- 3D SMOKE HEADER -->
     <div class="flipkart-header">
+        <!-- Smoke Orbs -->
+        <div class="smoke-orb orb-pink"></div>
+        <div class="smoke-orb orb-blue"></div>
+        <div class="smoke-orb orb-purple"></div>
+
         <div class="top-logos">
             <div class="logo-box">
-                <h1>99 Mall</h1> <span class="plus">Explore ✨</span>
+                <h1 data-translate="logo">99 Mall</h1> <span class="plus" data-translate="explore">Explore ✨</span>
             </div>
             <div class="white-box" onclick="window.open('https://www.instagram.com/drdineshbala', '_blank')">
-                <span class="icon">📸</span> Social Media
+                <span class="icon">📸</span> <span data-translate="social">Social Media</span>
             </div>
-            <div class="white-box"><span class="icon">🛍️</span> Value 365</div>
+            <div class="white-box"><span class="icon">🛍️</span> <span data-translate="value">Value 365</span></div>
         </div>
         <div class="search-box">
             <span>🔍</span>
-            <input type="text" id="searchInput" placeholder="laptops, t-shirts..." onkeyup="searchProducts()">
+            <input type="text" id="searchInput" data-translate="search_placeholder" placeholder="Search for products..." onkeyup="searchProducts()">
             <span style="color: #2874f0;">🎤</span>
         </div>
     </div>
 
     <!-- Categories -->
     <div class="icon-row">
-        <div class="icon-item"><span>👕</span><p>Fashion</p></div>
-        <div class="icon-item"><span>📱</span><p>Mobiles</p></div>
-        <div class="icon-item"><span>💻</span><p>Electronics</p></div>
-        <div class="icon-item"><span>🧴</span><p>Beauty</p></div>
-        <div class="icon-item"><span>🛋️</span><p>Home</p></div>
+        <div class="icon-item"><span>👕</span><p data-translate="cat_fashion">Fashion</p></div>
+        <div class="icon-item"><span>📱</span><p data-translate="cat_mobiles">Mobiles</p></div>
+        <div class="icon-item"><span>💻</span><p data-translate="cat_electronics">Electronics</p></div>
+        <div class="icon-item"><span>🧴</span><p data-translate="cat_beauty">Beauty</p></div>
+        <div class="icon-item"><span>🛋️</span><p data-translate="cat_home">Home</p></div>
     </div>
 
     <!-- Banner -->
@@ -177,103 +207,106 @@
     <div class="special-section">
         <h3 id="greeting-text">Namaste ji, looking for these?</h3>
         <div class="special-scroll">
-            <div class="special-card" onclick="openModal('Cup-set.jpg', 'कप सेट', 149, 299)"><img src="Cup-set.jpg"><p>Cup Set</p></div>
-            <div class="special-card" onclick="openModal('Sarbat-set.jpg', 'सरबत सेट', 149, 299)"><img src="Sarbat-set.jpg"><p>Sarbat Set</p></div>
-            <div class="special-card" onclick="openModal('Gift-set.jpg', 'गिफ्ट सेट', 149, 299)"><img src="Gift-set.jpg"><p>Gift Set</p></div>
+            <div class="special-card" onclick="openModal('Cup-set.jpg', 'कप सेट', 'Cup Set', 149, 299)"><img src="Cup-set.jpg"><p data-translate="prod_cup">Cup Set</p></div>
+            <div class="special-card" onclick="openModal('Sarbat-set.jpg', 'सरबत सेट', 'Sarbat Set', 149, 299)"><img src="Sarbat-set.jpg"><p data-translate="prod_sarbat">Sarbat Set</p></div>
+            <div class="special-card" onclick="openModal('Gift-set.jpg', 'गिफ्ट सेट', 'Gift Set', 149, 299)"><img src="Gift-set.jpg"><p data-translate="prod_gift">Gift Set</p></div>
         </div>
     </div>
 
     <!-- Products Grid -->
     <div class="grid" id="productGrid">
         <div class="card product-item" data-name="baby chair">
-            <div class="card-img" onclick="openModal('Baby-chair1.jpg', 'बेबी चेयर', 99, 199)">
-                <span class="tag">Bestseller</span>
+            <div class="card-img" onclick="openModal('Baby-chair1.jpg', 'बेबी चेयर', 'Baby Chair', 99, 199)">
+                <span class="tag" data-translate="tag_bestseller">Bestseller</span>
                 <button class="wishlist">♥</button>
                 <img src="Baby-chair1.jpg">
             </div>
             <div class="card-info">
-                <h4>बेबी चेयर</h4>
+                <h4 data-translate="prod_chair">Baby Chair</h4>
                 <div class="price-row"><span class="price">₹99</span><span class="mrp">₹199</span><span class="off">50% off</span></div>
-                <button class="add-btn" onclick="addToCart('बेबी चेयर', 99)">Add to Cart</button>
+                <button class="add-btn" data-translate="add_cart" onclick="addToCart('Baby Chair', 99)">Add to Cart</button>
             </div>
         </div>
+        
         <div class="card product-item" data-name="cup set">
-            <div class="card-img" onclick="openModal('Cup-set.jpg', 'कप सेट', 149, 299)">
-                <span class="tag" style="background:#ff5722;">Trending</span>
+            <div class="card-img" onclick="openModal('Cup-set.jpg', 'कप सेट', 'Cup Set', 149, 299)">
+                <span class="tag" style="background:#ff5722;" data-translate="tag_trending">Trending</span>
                 <button class="wishlist">♥</button>
                 <img src="Cup-set.jpg">
             </div>
             <div class="card-info">
-                <h4>कप सेट</h4>
+                <h4 data-translate="prod_cup">Cup Set</h4>
                 <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
-                <button class="add-btn" onclick="addToCart('कप सेट', 149)">Add to Cart</button>
+                <button class="add-btn" data-translate="add_cart" onclick="addToCart('Cup Set', 149)">Add to Cart</button>
             </div>
         </div>
+        
         <div class="card product-item" data-name="gift set">
-            <div class="card-img" onclick="openModal('Gift-set.jpg', 'गिफ्ट सेट', 149, 299)">
+            <div class="card-img" onclick="openModal('Gift-set.jpg', 'गिफ्ट सेट', 'Gift Set', 149, 299)">
                 <button class="wishlist">♥</button>
                 <img src="Gift-set.jpg">
             </div>
             <div class="card-info">
-                <h4>गिफ्ट सेट</h4>
+                <h4 data-translate="prod_gift">Gift Set</h4>
                 <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
-                <button class="add-btn" onclick="addToCart('गिफ्ट सेट', 149)">Add to Cart</button>
+                <button class="add-btn" data-translate="add_cart" onclick="addToCart('Gift Set', 149)">Add to Cart</button>
             </div>
         </div>
+        
         <div class="card product-item" data-name="sarbat set">
-            <div class="card-img" onclick="openModal('Sarbat-set.jpg', 'सरबत सेट', 149, 299)">
+            <div class="card-img" onclick="openModal('Sarbat-set.jpg', 'सरबत सेट', 'Sarbat Set', 149, 299)">
                 <button class="wishlist">♥</button>
                 <img src="Sarbat-set.jpg">
             </div>
             <div class="card-info">
-                <h4>सरबत सेट</h4>
+                <h4 data-translate="prod_sarbat">Sarbat Set</h4>
                 <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
-                <button class="add-btn" onclick="addToCart('सरबत सेट', 149)">Add to Cart</button>
+                <button class="add-btn" data-translate="add_cart" onclick="addToCart('Sarbat Set', 149)">Add to Cart</button>
             </div>
         </div>
     </div>
 
-    <!-- CUSTOMER REVIEWS (RESTORED) -->
+    <!-- CUSTOMER REVIEWS -->
     <div class="review-section">
-        <h3>⭐ Customer Reviews <button class="btn-see-all" onclick="openAllReviews()">See All (50)</button></h3>
+        <h3><span data-translate="reviews_title">Customer Reviews</span> <button class="btn-see-all" data-translate="see_all" onclick="openAllReviews()">See All (50)</button></h3>
         <div class="review-item">
             <div class="stars">★★★★★</div>
-            <div class="review-text">"Bahut accha maal hai aur delivery bhi samay par aayi. Paisa vasool!"</div>
-            <div class="reviewer-name">- राहुल (Khutar)</div>
+            <div class="review-text" data-translate="rev1">"Bahut accha maal hai aur delivery bhi samay par aayi. Paisa vasool!"</div>
+            <div class="reviewer-name">- Rahul (Khutar)</div>
         </div>
         <div class="review-item">
             <div class="stars">★★★★★</div>
-            <div class="review-text">"Maine 2 cup set order kiye the, quality bahut badhiya hai. Paise ki puri value."</div>
-            <div class="reviewer-name">- प्रिया (Shahjahanpur)</div>
+            <div class="review-text" data-translate="rev2">"Maine 2 cup set order kiye the, quality bahut badhiya hai. Paise ki puri value."</div>
+            <div class="reviewer-name">- Priya (Shahjahanpur)</div>
         </div>
         <div class="review-item">
             <div class="stars">★★★★☆</div>
-            <div class="review-text">"Dukaan ka behavior bahut accha hai. Sab kuch 99 me milta hai, bahut sasta!"</div>
-            <div class="reviewer-name">- अमित (Narotha)</div>
+            <div class="review-text" data-translate="rev3">"Dukaan ka behavior bahut accha hai. Sab kuch 99 me milta hai, bahut sasta!"</div>
+            <div class="reviewer-name">- Amit (Narotha)</div>
         </div>
     </div>
 
     <!-- ALL 50 REVIEWS MODAL -->
     <div class="all-reviews-modal" id="allReviewsModal">
         <button class="close-all-reviews" onclick="closeAllReviews()">Close X</button>
-        <h2 style="text-align: center; margin-bottom: 20px; color: #2874f0;">All Customer Reviews (50)</h2>
+        <h2 style="text-align: center; margin-bottom: 20px; color: #2874f0;" data-translate="all_reviews_title">All Customer Reviews (50)</h2>
         <div id="allReviewsList" style="max-width: 600px; margin: 0 auto;"></div>
     </div>
 
-    <!-- Influencer Section (Heading Changed to Problem) -->
+    <!-- Influencer Section -->
     <div class="influencer-section">
-        <h2>🤝 Influencer Problem</h2>
-        <p>
-            Kya aap ek Content Creator ya Influencer hain? Hum aapka swagat karte hain! 🤩<br>
-            Humari dukaan <b>99 Shopping Mall</b> ke saath mil kar apni audience ko special offers aur sasta saman pahunchayein.
+        <h2 data-translate="inf_title">Influencer Collaboration</h2>
+        <p data-translate="inf_desc">
+            Kya aap ek Content Creator ya Influencer hain? Hum aapka swagat karte hain!<br>
+            Humari dukaan 99 Shopping Mall ke saath mil kar apni audience ko special offers aur sasta saman pahunchayein.
         </p>
         <ul>
-            <li>📍 <b>Visit Our Shop:</b> Apni video shoot karne ke liye hamari dukaan par aayein.</li>
-            <li>🎥 <b>Make a Video/Reel:</b> Dukaan ke products aur offers ke baare me video banayein.</li>
-            <li>🏷️ <b>Tag & Collaborate:</b> Video ko apne Instagram/Facebook par upload karein aur humare handle <b>@99shoppingmall</b> ko tag karein.</li>
-            <li>🎁 <b>Get Rewards:</b> Achhi performance wali video par aapko humari taraf se <b>Special Gift</b> diya jayega!</li>
+            <li data-translate="inf_li1">📍 Visit Our Shop: Apni video shoot karne ke liye hamari dukaan par aayein.</li>
+            <li data-translate="inf_li2">🎥 Make a Video/Reel: Dukaan ke products aur offers ke baare me video banayein.</li>
+            <li data-translate="inf_li3">🏷️ Tag & Collaborate: Video ko apne Instagram/Facebook par upload karein aur humare handle @99shoppingmall ko tag karein.</li>
+            <li data-translate="inf_li4">🎁 Get Rewards: Achhi performance wali video par aapko humari taraf se Special Gift diya jayega!</li>
         </ul>
-        <a href="https://wa.me/918187994033?text=Namaste,%20main%20ek%20influencer%20hoon%20aur%2099%20Shopping%20Mall%20ke%20saath%20collaborate%20karna%20chahta%20hoon.%20Mera%20profile%20dekhein:%20" class="btn-influencer" target="_blank">
+        <a href="https://wa.me/918187994033?text=Namaste,%20main%20ek%20influencer%20hoon%20aur%2099%20Shopping%20Mall%20ke%20saath%20collaborate%20karna%20chahta%20hoon.%20Mera%20profile%20dekhein:%20" class="btn-influencer" data-translate="inf_btn" target="_blank">
             Apply for Collaboration
         </a>
     </div>
@@ -282,22 +315,22 @@
     <div class="owner-section">
         <img src="logo.png" alt="Dinesh Kumar">
         <h3>Dinesh Kumar</h3>
-        <p>Owner, 99 Shopping Mall</p>
+        <p data-translate="owner_title">Owner, 99 Shopping Mall</p>
     </div>
 
     <div class="info-box">
-        <h3>Contact Us</h3>
+        <h3 data-translate="contact_title">Contact Us</h3>
         <p>📞 8187994033, 9140049968, 9565867852</p>
-        <p style="margin-top: 10px;">📍 <strong>Address:</strong> बुद्धा पार्क के सामने ग्राम नरोठा देवीदास, खुटार शाहजहाँपुर</p>
+        <p style="margin-top: 10px;">📍 <strong data-translate="addr_label">Address:</strong> <span data-translate="address">Buddha Park ke samne, Gram Narotha Devidas, Khutar Shahjahanpur</span></p>
     </div>
 
     <div class="btn-container">
-        <a href="https://chat.whatsapp.com/D2yPzJI1gE13Gurt0VpsNR?s=cl&p=a&iam=2" class="btn btn-group" target="_blank">👥 Join Group</a>
-        <a href="https://whatsapp.com/channel/0029VbE3o2Y9hXF7tQH7QK3f" class="btn btn-channel" target="_blank">📢 Join Channel</a>
+        <a href="https://chat.whatsapp.com/D2yPzJI1gE13Gurt0VpsNR?s=cl&p=a&iam=2" class="btn btn-group" data-translate="join_group" target="_blank">Join Group</a>
+        <a href="https://whatsapp.com/channel/0029VbE3o2Y9hXF7tQH7QK3f" class="btn btn-channel" data-translate="join_channel" target="_blank">Join Channel</a>
     </div>
 
     <div class="social-links">
-        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Follow Us</p>
+        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;" data-translate="follow_us">Follow Us</p>
         <a href="https://www.instagram.com/drdineshbala" target="_blank">📸</a>
         <a href="#" target="_blank">📘</a>
         <a href="https://wa.me/918187994033">💬</a>
@@ -308,23 +341,29 @@
         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3522.318521879306!2d80.06255731503096!3d28.08391658258449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDA1JzAyLjEiTiA4MMKwMDMnNTIuOSJF!5e0!3m2!1sen!2sin!4v1625000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
     </div>
 
-    <!-- Bottom Nav -->
+    <!-- Bottom Nav (Language Button Added) -->
     <div class="bottom-nav">
-        <a href="#" class="nav-item active"><span>🏠</span>Home</a>
-        <a href="#" class="nav-item"><span>🗂️</span>Categories</a>
+        <a href="#" class="nav-item active"><span>🏠</span><span data-translate="nav_home">Home</span></a>
+        
+        <!-- Language Button (Replaces Categories) -->
+        <button class="nav-item" onclick="toggleLanguage()">
+            <span>🌐</span>
+            <span id="langBtnText">हिंदी</span>
+        </button>
+
         <a href="#" class="nav-item" onclick="toggleCart()">
-            <span>🛒</span>Cart
+            <span>🛒</span><span data-translate="nav_cart">Cart</span>
             <span class="cart-badge" id="cartBadge">0</span>
         </a>
-        <a href="tel:8187994033" class="nav-item"><span>👤</span>Account</a>
+        <a href="tel:8187994033" class="nav-item"><span>👤</span><span data-translate="nav_acc">Account</span></a>
     </div>
 
     <!-- Cart Popup -->
     <div class="cart-popup" id="cartPopup">
-        <h3 style="font-size: 1rem; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;">🛒 Your Cart</h3>
+        <h3 style="font-size: 1rem; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;" data-translate="your_cart">Your Cart</h3>
         <div id="cartList"></div>
-        <div class="total-row"><span>Total:</span> <span id="cartTotal">₹0</span></div>
-        <button onclick="openCheckoutForm()" class="btn-checkout" style="border: none; width: 100%; cursor: pointer;">Proceed to Checkout</button>
+        <div class="total-row"><span data-translate="total">Total:</span> <span id="cartTotal">₹0</span></div>
+        <button onclick="openCheckoutForm()" class="btn-checkout" style="border: none; width: 100%; cursor: pointer;" data-translate="checkout">Proceed to Checkout</button>
     </div>
 
     <!-- Product Detail Modal -->
@@ -337,7 +376,7 @@
                 <span class="price" id="modalPrice" style="font-size: 1.2rem;"></span>
                 <span class="mrp" id="modalMrp"></span>
             </div>
-            <a id="modalWaLink" href="#" style="background: #25D366; color: white; text-decoration: none; padding: 10px; border-radius: 4px; font-weight: bold; display: block; margin-top: 15px; font-size: 0.9rem;" target="_blank">Order on WhatsApp</a>
+            <a id="modalWaLink" href="#" style="background: #25D366; color: white; text-decoration: none; padding: 10px; border-radius: 4px; font-weight: bold; display: block; margin-top: 15px; font-size: 0.9rem;" target="_blank" data-translate="order_wa">Order on WhatsApp</a>
         </div>
     </div>
 
@@ -345,28 +384,126 @@
     <div class="checkout-modal" id="checkoutModal">
         <div class="checkout-box">
             <span class="close-btn" onclick="closeCheckoutForm()">&times;</span>
-            <h2>Delivery Details 🚚</h2>
-            <p style="text-align: center; font-size: 0.8rem; color: #666; margin-bottom: 15px;">Kripya apni details bharein taaki hum aapko order deliver kar sakein.</p>
+            <h2 data-translate="del_details">Delivery Details</h2>
+            <p style="text-align: center; font-size: 0.8rem; color: #666; margin-bottom: 15px;" data-translate="del_desc">Kripya apni details bharein taaki hum aapko order deliver kar sakein.</p>
             
             <form id="deliveryForm" onsubmit="submitOrder(event)">
                 <div class="form-group">
-                    <label>Your Name (आपका नाम)</label>
+                    <label data-translate="form_name">Your Name</label>
                     <input type="text" id="custName" placeholder="Ex: Dinesh Kumar" required>
                 </div>
                 <div class="form-group">
-                    <label>Mobile Number (मोबाइल नंबर)</label>
+                    <label data-translate="form_mobile">Mobile Number</label>
                     <input type="tel" id="custMobile" placeholder="Ex: 9876543210" pattern="[0-9]{10}" title="10 digit mobile number daalein" required>
                 </div>
                 <div class="form-group">
-                    <label>Village/City & Address (गांव/शहर और पता)</label>
+                    <label data-translate="form_address">Village/City & Address</label>
                     <input type="text" id="custAddress" placeholder="Ex: Gram Narotha, Khutar" required>
                 </div>
-                <button type="submit" class="btn-submit-order">Order on WhatsApp</button>
+                <button type="submit" class="btn-submit-order" data-translate="order_wa">Order on WhatsApp</button>
             </form>
         </div>
     </div>
 
     <script>
+        // --- Language Translation System ---
+        let currentLang = 'en'; // Default English
+
+        const translations = {
+            en: {
+                logo: "99 Mall", explore: "Explore ✨", social: "Social Media", value: "Value 365",
+                search_placeholder: "Search for products...",
+                cat_fashion: "Fashion", cat_mobiles: "Mobiles", cat_electronics: "Electronics", cat_beauty: "Beauty", cat_home: "Home",
+                prod_cup: "Cup Set", prod_sarbat: "Sarbat Set", prod_gift: "Gift Set", prod_chair: "Baby Chair",
+                tag_bestseller: "Bestseller", tag_trending: "Trending", add_cart: "Add to Cart",
+                reviews_title: "Customer Reviews", see_all: "See All (50)", all_reviews_title: "All Customer Reviews (50)",
+                rev1: "\"Very good product and delivery was on time. Worth the money!\"",
+                rev2: "\"I ordered 2 cup sets, quality is very good. Full value for money.\"",
+                rev3: "\"The shop's behavior is very good. Everything is available for 99, very cheap!\"",
+                inf_title: "Influencer Collaboration", inf_desc: "Are you a Content Creator or Influencer? We welcome you!<br>Collaborate with our shop '99 Shopping Mall' to bring special offers and cheap goods to your audience.",
+                inf_li1: "📍 Visit Our Shop: Come to our shop to shoot your video.",
+                inf_li2: "🎥 Make a Video/Reel: Make a video about the shop's products and offers.",
+                inf_li3: "🏷️ Tag & Collaborate: Upload the video on your Instagram/Facebook and tag our handle @99shoppingmall.",
+                inf_li4: "🎁 Get Rewards: You will get a Special Gift from us for a high-performing video!",
+                inf_btn: "Apply for Collaboration",
+                owner_title: "Owner, 99 Shopping Mall", contact_title: "Contact Us", addr_label: "Address:", address: "Buddha Park ke samne, Gram Narotha Devidas, Khutar Shahjahanpur",
+                join_group: "Join Group", join_channel: "Join Channel", follow_us: "Follow Us",
+                nav_home: "Home", nav_cat: "Categories", nav_cart: "Cart", nav_acc: "Account",
+                your_cart: "Your Cart", total: "Total:", checkout: "Proceed to Checkout",
+                order_wa: "Order on WhatsApp", del_details: "Delivery Details", del_desc: "Please enter your details so we can deliver your order.",
+                form_name: "Your Name", form_mobile: "Mobile Number", form_address: "Village/City & Address",
+                lang_btn: "हिंदी"
+            },
+            hi: {
+                logo: "99 मॉल", explore: "एक्सप्लोर ✨", social: "सोशल मीडिया", value: "वैल्यू 365",
+                search_placeholder: "प्रोडक्ट खोजें...",
+                cat_fashion: "फैशन", cat_mobiles: "मोबाइल", cat_electronics: "इलेक्ट्रॉनिक्स", cat_beauty: "ब्यूटी", cat_home: "घर",
+                prod_cup: "कप सेट", prod_sarbat: "सरबत सेट", prod_gift: "गिफ्ट सेट", prod_chair: "बेबी चेयर",
+                tag_bestseller: "बेस्टसेलर", tag_trending: "ट्रेंडिंग", add_cart: "कार्ट में डालें",
+                reviews_title: "ग्राहक समीक्षा", see_all: "सभी देखें (50)", all_reviews_title: "सभी ग्राहक समीक्षाएं (50)",
+                rev1: "\"बहुत अच्छा माल है और डिलीवरी भी समय पर आई। पैसा वसूल!\"",
+                rev2: "\"मैंने 2 कप सेट ऑर्डर किए थे, क्वालिटी बहुत बढ़िया है। पैसे की पूरी वैल्यू।\"",
+                rev3: "\"दुकान का बिहेवियर बहुत अच्छा है। सब कुछ 99 में मिलता है, बहुत सस्ता!\"",
+                inf_title: "इन्फ्लुएंसर सहयोग", inf_desc: "क्या आप एक कंटेंट क्रिएटर या इन्फ्लुएंसर हैं? हम आपका स्वागत करते हैं!<br>हमारी दुकान '99 शॉपिंग मॉल' के साथ मिलकर अपनी ऑडियंस को स्पेशल ऑफर और सस्ता सामान पहुंचाएं।",
+                inf_li1: "📍 हमारी दुकान पर आएं: अपनी वीडियो शूट करने के लिए हमारी दुकान पर आएं।",
+                inf_li2: "🎥 वीडियो/रील बनाएं: दुकान के प्रोडक्ट्स और ऑफर्स के बारे में वीडियो बनाएं।",
+                inf_li3: "🏷️ टैग और सहयोग: वीडियो को अपने इंस्टाग्राम/फेसबुक पर अपलोड करें और हमारे हैंडल @99shoppingmall को टैग करें।",
+                inf_li4: "🎁 इनाम पाएं: अच्छी परफॉर्मेंस वाली वीडियो पर आपको हमारी तरफ से स्पेशल गिफ्ट दिया जाएगा!",
+                inf_btn: "सहयोग के लिए आवेदन करें",
+                owner_title: "मालिक, 99 शॉपिंग मॉल", contact_title: "संपर्क करें", addr_label: "पता:", address: "बुद्धा पार्क के सामने, ग्राम नरोठा देवीदास, खुटार शाहजहाँपुर",
+                join_group: "ग्रुप जॉइन करें", join_channel: "चैनल जॉइन करें", follow_us: "हमें फॉलो करें",
+                nav_home: "होम", nav_cat: "श्रेणियाँ", nav_cart: "कार्ट", nav_acc: "अकाउंट",
+                your_cart: "आपका कार्ट", total: "कुल:", checkout: "चेकआउट करें",
+                order_wa: "व्हाट्सएप पर ऑर्डर करें", del_details: "डिलीवरी डिटेल्स", del_desc: "कृपया अपनी डिटेल्स भरें ताकि हम आपको ऑर्डर डिलीवर कर सकें।",
+                form_name: "आपका नाम", form_mobile: "मोबाइल नंबर", form_address: "गांव/शहर और पता",
+                lang_btn: "English"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'hi' : 'en';
+            document.getElementById('langBtnText').innerText = translations[currentLang].lang_btn;
+            
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                let key = el.getAttribute('data-translate');
+                if(translations[currentLang][key]) {
+                    if(el.tagName === 'INPUT') {
+                        el.placeholder = translations[currentLang][key];
+                    } else {
+                        el.innerHTML = translations[currentLang][key];
+                    }
+                }
+            });
+            
+            // Update dynamic greeting
+            updateGreeting();
+        }
+
+        // --- Dynamic Greeting Logic ---
+        function updateGreeting() {
+            let hour = new Date().getHours();
+            let greeting = "";
+            
+            if (currentLang === 'en') {
+                if (hour >= 5 && hour < 12) greeting = "Good Morning ☀️,";
+                else if (hour >= 12 && hour < 17) greeting = "Good Afternoon 🌤️,";
+                else if (hour >= 17 && hour < 21) greeting = "Good Evening 🌆,";
+                else greeting = "Namaste ji 🙏,";
+                document.getElementById('greeting-text').innerText = greeting + " looking for these?";
+            } else {
+                if (hour >= 5 && hour < 12) greeting = "सुप्रभात ☀️,";
+                else if (hour >= 12 && hour < 17) greeting = "नमस्कार 🌤️,";
+                else if (hour >= 17 && hour < 21) greeting = "शुभ संध्या 🌆,";
+                else greeting = "नमस्ते जी 🙏,";
+                document.getElementById('greeting-text').innerText = greeting + " क्या आप इन्हें ढूंढ रहे हैं?";
+            }
+        }
+        
+        // Initial Load
+        window.onload = function() {
+            updateGreeting();
+        };
+
         // --- 50 Fake Reviews Generator Data ---
         const maleNames = ["Rahul", "Amit", "Vikas", "Rohit", "Suresh", "Anil", "Deepak", "Manish", "Rajesh", "Pankaj"];
         const femaleNames = ["Priya", "Neha", "Pooja", "Anjali", "Kavita", "Sneha", "Ritu", "Meena", "Shalini", "Divya"];
@@ -389,12 +526,8 @@
         for (let i = 0; i < 50; i++) {
             let name = "";
             let isFemale = (i % 2 === 0 || i === 3 || i === 7);
-            
-            if (isFemale) {
-                name = femaleNames[i % femaleNames.length];
-            } else {
-                name = maleNames[i % maleNames.length];
-            }
+            if (isFemale) name = femaleNames[i % femaleNames.length];
+            else name = maleNames[i % maleNames.length];
             
             let city = cities[i % cities.length];
             let text = reviewTexts[i % reviewTexts.length];
@@ -421,20 +554,6 @@
             document.body.style.overflow = 'auto';
         }
 
-        // --- Dynamic Greeting Logic ---
-        function updateGreeting() {
-            let hour = new Date().getHours();
-            let greeting = "";
-            
-            if (hour >= 5 && hour < 12) { greeting = "Good Morning ☀️,"; }
-            else if (hour >= 12 && hour < 17) { greeting = "Good Afternoon 🌤️,"; }
-            else if (hour >= 17 && hour < 21) { greeting = "Good Evening 🌆,"; }
-            else { greeting = "Namaste ji 🙏,"; }
-            
-            document.getElementById('greeting-text').innerText = greeting + " looking for these?";
-        }
-        window.onload = updateGreeting;
-
         // --- Search Logic ---
         function searchProducts() {
             let input = document.getElementById('searchInput').value.toLowerCase();
@@ -446,13 +565,13 @@
         }
 
         // --- Modal Logic ---
-        function openModal(img, title, price, mrp) {
+        function openModal(img, titleHi, titleEn, price, mrp) {
             document.getElementById('modalImg').src = img;
-            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalTitle').innerText = currentLang === 'en' ? titleEn : titleHi;
             document.getElementById('modalPrice').innerText = '₹' + price;
             document.getElementById('modalMrp').innerText = '₹' + mrp;
             
-            let msg = `Namaste, mujhe ye order karna hai: ${title} (₹${price})%0A%0A(Location share karein): https://maps.google.com/?q=My+Location`;
+            let msg = `Namaste, mujhe ye order karna hai: ${currentLang === 'en' ? titleEn : titleHi} (₹${price})%0A%0A(Location share karein): https://maps.google.com/?q=My+Location`;
             document.getElementById('modalWaLink').href = `https://wa.me/918187994033?text=${msg}`;
             document.getElementById('productModal').style.display = 'flex';
         }
@@ -466,7 +585,7 @@
             cart.push({ name: name, price: price });
             total += price;
             updateCart();
-            alert(name + ' added to cart!');
+            alert(name + (currentLang === 'en' ? ' added to cart!' : ' कार्ट में जोड़ा गया!'));
         }
 
         function updateCart() {
@@ -501,7 +620,7 @@
         // --- Checkout Form Logic ---
         function openCheckoutForm() {
             if (cart.length === 0) {
-                alert("Aapka cart khaali hai! Pehle kuch saman add karein.");
+                alert(currentLang === 'en' ? "Your cart is empty! Add items first." : "आपका कार्ट खाली है! पहले कुछ सामान जोड़ें।");
                 return;
             }
             document.getElementById('cartPopup').style.display = 'none';
