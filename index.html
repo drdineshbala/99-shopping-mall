@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>99 Shopping Mall - Online Shopping</title>
+    
+    <!-- App (PWA) Settings -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2874f0">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    
     <style>
         /* Modern Flipkart Style CSS */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -14,11 +21,11 @@
         .header h1 { font-size: 1.2rem; font-weight: 600; font-style: italic; letter-spacing: 0.5px; }
         .header span { font-size: 0.75rem; background: #ff9f00; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
 
-        /* Search Bar (Fake) */
+        /* Fake Search Bar */
         .search-bar { background: #fff; margin: 10px; padding: 10px 15px; border-radius: 4px; display: flex; align-items: center; color: #878787; font-size: 0.9rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
         .search-bar span { margin-right: 8px; font-size: 1.1rem; }
 
-        /* Auto Sliding Banner (Square Box Style) */
+        /* Auto Sliding Banner */
         .slider-wrapper { padding: 10px; background-color: #f1f3f6; display: flex; justify-content: center; }
         .slider-container { width: 100%; max-width: 800px; overflow: hidden; position: relative; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         .slider { display: flex; width: 300%; animation: slide 12s infinite; }
@@ -38,7 +45,7 @@
         .delivery-banner { background: #fff3e0; color: #e65100; padding: 12px; text-align: center; font-size: 0.9rem; font-weight: bold; margin: 0 10px 10px 10px; border-radius: 4px; border-left: 5px solid #e65100; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); line-height: 1.4; }
         .delivery-banner span { font-size: 1.5rem; }
 
-        /* Categories (Flipkart Style) */
+        /* Categories */
         .category-section { background: #fff; padding: 15px 10px; margin-bottom: 10px; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin: 0 10px 10px 10px; border-radius: 4px; }
         .category-item { text-align: center; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
         .category-icon { font-size: 1.8rem; background: #f0f5ff; width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin-bottom: 5px; }
@@ -53,19 +60,16 @@
         .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; padding: 0 10px 10px 10px; }
         .product-card { background: white; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; padding-bottom: 10px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
         
-        /* Product Image & Tag */
         .img-container { position: relative; width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; padding: 10px; border-bottom: 1px solid #f0f0f0; }
         .product-card img { max-width: 100%; max-height: 100%; object-fit: contain; }
         .tag { position: absolute; top: 8px; left: 8px; background: #388e3c; color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 2px; font-weight: bold; }
         
-        /* Product Details */
         .product-card h4 { margin: 8px 8px 4px 8px; color: #212121; font-size: 0.85rem; line-height: 1.2; font-weight: 500; text-align: left; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .product-card .price-row { display: flex; align-items: center; gap: 5px; padding: 0 8px; margin-bottom: 8px;}
         .product-card .price { color: #212121; font-weight: bold; font-size: 1.1rem; }
         .product-card .mrp { color: #878787; text-decoration: line-through; font-size: 0.75rem; }
         .product-card .discount { color: #388e3c; font-size: 0.75rem; font-weight: bold; }
         
-        /* Order Button */
         .product-card .btn-sm { background-color: #ff9f00; color: white; text-decoration: none; padding: 8px; border-radius: 2px; font-size: 0.85rem; display: block; width: 90%; margin: 0 auto; font-weight: bold; }
         .product-card .btn-sm:hover { background-color: #fb641b; }
 
@@ -97,6 +101,9 @@
         .nav-item { text-align: center; color: #878787; font-size: 0.7rem; text-decoration: none; display: flex; flex-direction: column; align-items: center; }
         .nav-item.active { color: #2874f0; }
         .nav-icon { font-size: 1.3rem; margin-bottom: 2px; }
+
+        /* Install App Button (PWA) */
+        #install-btn { display: none; background: #388e3c; color: white; padding: 10px; text-align: center; font-weight: bold; font-size: 0.9rem; cursor: pointer; border: none; width: 100%; margin-top: 5px; }
     </style>
 </head>
 <body>
@@ -112,7 +119,10 @@
         <span>🔍</span> Search for products, brands and more...
     </div>
 
-    <!-- Auto Sliding Banner (Square Box) -->
+    <!-- Install App Button -->
+    <button id="install-btn" onclick="installApp()">⬇️ Install 99 Shopping Mall App</button>
+
+    <!-- Auto Sliding Banner -->
     <div class="slider-wrapper">
         <div class="slider-container">
             <div class="slider">
@@ -385,5 +395,35 @@
         </a>
     </div>
 
+    <!-- App Install Script -->
+    <script>
+        let deferredPrompt;
+        const installBtn = document.getElementById('install-btn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            // Prevent Chrome 67 and earlier from automatically showing the prompt
+            e.preventDefault();
+            // Stash the event so it can be triggered later.
+            deferredPrompt = e;
+            // Update UI to notify the user they can add to home screen
+            installBtn.style.display = 'block';
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    installBtn.style.display = 'none';
+                }
+                deferredPrompt = null;
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            installBtn.style.display = 'none';
+            console.log('App installed successfully');
+        });
+    </script>
 </body>
 </html>
