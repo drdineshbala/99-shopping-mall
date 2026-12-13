@@ -164,7 +164,6 @@
 
     <!-- 3D SMOKE HEADER -->
     <div class="flipkart-header">
-        <!-- Smoke Orbs -->
         <div class="smoke-orb orb-pink"></div>
         <div class="smoke-orb orb-blue"></div>
         <div class="smoke-orb orb-purple"></div>
@@ -214,8 +213,10 @@
         </div>
     </div>
 
-    <!-- Products Grid -->
+    <!-- Products Grid (ALL PRODUCTS RESTORED) -->
     <div class="grid" id="productGrid">
+        
+        <!-- 1. Baby Chair -->
         <div class="card product-item" data-name="baby chair">
             <div class="card-img" onclick="openModal('Baby-chair1.jpg', 'बेबी चेयर', 'Baby Chair', 99, 199)">
                 <span class="tag" data-translate="tag_bestseller">Bestseller</span>
@@ -228,7 +229,8 @@
                 <button class="add-btn" data-translate="add_cart" onclick="addToCart('Baby Chair', 99)">Add to Cart</button>
             </div>
         </div>
-        
+
+        <!-- 2. Cup Set -->
         <div class="card product-item" data-name="cup set">
             <div class="card-img" onclick="openModal('Cup-set.jpg', 'कप सेट', 'Cup Set', 149, 299)">
                 <span class="tag" style="background:#ff5722;" data-translate="tag_trending">Trending</span>
@@ -241,7 +243,8 @@
                 <button class="add-btn" data-translate="add_cart" onclick="addToCart('Cup Set', 149)">Add to Cart</button>
             </div>
         </div>
-        
+
+        <!-- 3. Gift Set -->
         <div class="card product-item" data-name="gift set">
             <div class="card-img" onclick="openModal('Gift-set.jpg', 'गिफ्ट सेट', 'Gift Set', 149, 299)">
                 <button class="wishlist">♥</button>
@@ -253,7 +256,8 @@
                 <button class="add-btn" data-translate="add_cart" onclick="addToCart('Gift Set', 149)">Add to Cart</button>
             </div>
         </div>
-        
+
+        <!-- 4. Sarbat Set -->
         <div class="card product-item" data-name="sarbat set">
             <div class="card-img" onclick="openModal('Sarbat-set.jpg', 'सरबत सेट', 'Sarbat Set', 149, 299)">
                 <button class="wishlist">♥</button>
@@ -263,6 +267,84 @@
                 <h4 data-translate="prod_sarbat">Sarbat Set</h4>
                 <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
                 <button class="add-btn" data-translate="add_cart" onclick="addToCart('Sarbat Set', 149)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 5. Soop -->
+        <div class="card product-item" data-name="soop">
+            <div class="card-img" onclick="openModal('Soop.jpg', 'सूप', 'Soop', 99, 199)">
+                <button class="wishlist">♥</button>
+                <img src="Soop.jpg">
+            </div>
+            <div class="card-info">
+                <h4 data-translate="prod_soop">Soop</h4>
+                <div class="price-row"><span class="price">₹99</span><span class="mrp">₹199</span><span class="off">50% off</span></div>
+                <button class="add-btn" data-translate="add_cart" onclick="addToCart('Soop', 99)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 6. Stool -->
+        <div class="card product-item" data-name="stool">
+            <div class="card-img" onclick="openModal('Stool.jpg', 'स्टूल', 'Stool', 149, 299)">
+                <button class="wishlist">♥</button>
+                <img src="Stool.jpg">
+            </div>
+            <div class="card-info">
+                <h4 data-translate="prod_stool">Stool</h4>
+                <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
+                <button class="add-btn" data-translate="add_cart" onclick="addToCart('Stool', 149)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 7. Stool Printed -->
+        <div class="card product-item" data-name="stool printed">
+            <div class="card-img" onclick="openModal('Stool-Printed.jpg', 'स्टूल (प्रिंटेड)', 'Stool Printed', 149, 299)">
+                <button class="wishlist">♥</button>
+                <img src="Stool-Printed.jpg">
+            </div>
+            <div class="card-info">
+                <h4 data-translate="prod_stool_print">Stool Printed</h4>
+                <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
+                <button class="add-btn" data-translate="add_cart" onclick="addToCart('Stool Printed', 149)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 8. Lunch Box -->
+        <div class="card product-item" data-name="lunch box">
+            <div class="card-img" onclick="openModal('Lunch-box.jpg', 'लंच बॉक्स', 'Lunch Box', 149, 299)">
+                <button class="wishlist">♥</button>
+                <img src="Lunch-box.jpg">
+            </div>
+            <div class="card-info">
+                <h4 data-translate="prod_lunch">Lunch Box</h4>
+                <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
+                <button class="add-btn" data-translate="add_cart" onclick="addToCart('Lunch Box', 149)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 9. Key Holder -->
+        <div class="card product-item" data-name="key holder">
+            <div class="card-img" onclick="openModal('Key-holder.jpg', 'की होल्डर', 'Key Holder', 149, 299)">
+                <button class="wishlist">♥</button>
+                <img src="Key-holder.jpg">
+            </div>
+            <div class="card-info">
+                <h4 data-translate="prod_key">Key Holder</h4>
+                <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
+                <button class="add-btn" data-translate="add_cart" onclick="addToCart('Key Holder', 149)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- 10. Chopper -->
+        <div class="card product-item" data-name="chopper">
+            <div class="card-img" onclick="openModal('Chopper.jpg', 'चॉपर', 'Chopper', 149, 299)">
+                <button class="wishlist">♥</button>
+                <img src="Chopper.jpg">
+            </div>
+            <div class="card-info">
+                <h4 data-translate="prod_chopper">Chopper</h4>
+                <div class="price-row"><span class="price">₹149</span><span class="mrp">₹299</span><span class="off">50% off</span></div>
+                <button class="add-btn" data-translate="add_cart" onclick="addToCart('Chopper', 149)">Add to Cart</button>
             </div>
         </div>
     </div>
@@ -294,7 +376,7 @@
         <div id="allReviewsList" style="max-width: 600px; margin: 0 auto;"></div>
     </div>
 
-    <!-- Influencer Section (Button calls the new form) -->
+    <!-- Influencer Section -->
     <div class="influencer-section">
         <h2 data-translate="inf_title">Influencer Collaboration</h2>
         <p data-translate="inf_desc">
@@ -312,7 +394,7 @@
         </button>
     </div>
 
-    <!-- NEW: Influencer Form Modal -->
+    <!-- Influencer Form Modal -->
     <div class="checkout-modal" id="influencerModal">
         <div class="checkout-box">
             <span class="close-btn" onclick="closeInfluencerForm()">&times;</span>
@@ -439,7 +521,8 @@
                 logo: "99 Mall", explore: "Explore ✨", social: "Social Media", value: "Value 365",
                 search_placeholder: "Search for products...",
                 cat_fashion: "Fashion", cat_mobiles: "Mobiles", cat_electronics: "Electronics", cat_beauty: "Beauty", cat_home: "Home",
-                prod_cup: "Cup Set", prod_sarbat: "Sarbat Set", prod_gift: "Gift Set", prod_chair: "Baby Chair",
+                prod_cup: "Cup Set", prod_sarbat: "Sarbat Set", prod_gift: "Gift Set", prod_chair: "Baby Chair", 
+                prod_soop: "Soop", prod_stool: "Stool", prod_stool_print: "Stool Printed", prod_lunch: "Lunch Box", prod_key: "Key Holder", prod_chopper: "Chopper",
                 tag_bestseller: "Bestseller", tag_trending: "Trending", add_cart: "Add to Cart",
                 reviews_title: "Customer Reviews", see_all: "See All (50)", all_reviews_title: "All Customer Reviews (50)",
                 rev1: "\"Very good product and delivery was on time. Worth the money!\"",
@@ -451,8 +534,7 @@
                 inf_li3: "🏷️ Tag & Collaborate: Upload the video on your Instagram/Facebook and tag our handle @99shoppingmall.",
                 inf_li4: "🎁 Get Rewards: You will get a Special Gift from us for a high-performing video!",
                 inf_btn: "Apply for Collaboration",
-                inf_form_title: "Influencer Details",
-                inf_form_desc: "Please enter your details so we can check your profile and send a gift.",
+                inf_form_title: "Influencer Details", inf_form_desc: "Please enter your details so we can check your profile and send a gift.",
                 inf_name: "Your Name", inf_link: "Social Media Link/Username", inf_address: "Your City/Village", inf_submit: "Send Details on WhatsApp",
                 owner_title: "Owner, 99 Shopping Mall", contact_title: "Contact Us", addr_label: "Address:", address: "Buddha Park ke samne, Gram Narotha Devidas, Khutar Shahjahanpur",
                 join_group: "Join Group", join_channel: "Join Channel", follow_us: "Follow Us",
@@ -467,6 +549,7 @@
                 search_placeholder: "प्रोडक्ट खोजें...",
                 cat_fashion: "फैशन", cat_mobiles: "मोबाइल", cat_electronics: "इलेक्ट्रॉनिक्स", cat_beauty: "ब्यूटी", cat_home: "घर",
                 prod_cup: "कप सेट", prod_sarbat: "सरबत सेट", prod_gift: "गिफ्ट सेट", prod_chair: "बेबी चेयर",
+                prod_soop: "सूप", prod_stool: "स्टूल", prod_stool_print: "स्टूल (प्रिंटेड)", prod_lunch: "लंच बॉक्स", prod_key: "की होल्डर", prod_chopper: "चॉपर",
                 tag_bestseller: "बेस्टसेलर", tag_trending: "ट्रेंडिंग", add_cart: "कार्ट में डालें",
                 reviews_title: "ग्राहक समीक्षा", see_all: "सभी देखें (50)", all_reviews_title: "सभी ग्राहक समीक्षाएं (50)",
                 rev1: "\"बहुत अच्छा माल है और डिलीवरी भी समय पर आई। पैसा वसूल!\"",
@@ -478,8 +561,7 @@
                 inf_li3: "🏷️ टैग और सहयोग: वीडियो को अपने इंस्टाग्राम/फेसबुक पर अपलोड करें और हमारे हैंडल @99shoppingmall को टैग करें।",
                 inf_li4: "🎁 इनाम पाएं: अच्छी परफॉर्मेंस वाली वीडियो पर आपको हमारी तरफ से स्पेशल गिफ्ट दिया जाएगा!",
                 inf_btn: "सहयोग के लिए आवेदन करें",
-                inf_form_title: "इन्फ्लुएंसर डिटेल्स",
-                inf_form_desc: "कृपया अपनी डिटेल्स भरें ताकि हम आपकी प्रोफाइल देखकर गिफ्ट भेज सकें।",
+                inf_form_title: "इन्फ्लुएंसर डिटेल्स", inf_form_desc: "कृपया अपनी डिटेल्स भरें ताकि हम आपकी प्रोफाइल देखकर गिफ्ट भेज सकें।",
                 inf_name: "आपका नाम", inf_link: "सोशल मीडिया लिंक/यूजरनेम", inf_address: "आपका शहर/गांव", inf_submit: "व्हाट्सएप पर डिटेल्स भेजें",
                 owner_title: "मालिक, 99 शॉपिंग मॉल", contact_title: "संपर्क करें", addr_label: "पता:", address: "बुद्धा पार्क के सामने, ग्राम नरोठा देवीदास, खुटार शाहजहाँपुर",
                 join_group: "ग्रुप जॉइन करें", join_channel: "चैनल जॉइन करें", follow_us: "हमें फॉलो करें",
