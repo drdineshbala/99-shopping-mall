@@ -149,6 +149,7 @@
         .total-row { display: flex; justify-content: space-between; font-weight: bold; margin-top: 10px; border-top: 1px solid #ddd; padding-top: 10px; }
         .btn-checkout { background: #25D366; color: white; text-align: center; display: block; padding: 10px; border-radius: 4px; text-decoration: none; font-weight: bold; margin-top: 10px; }
 
+        /* Checkout & Influencer Form Modals */
         .checkout-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; padding: 15px; }
         .checkout-box { background: white; width: 100%; max-width: 400px; border-radius: 10px; padding: 20px; position: relative; max-height: 90vh; overflow-y: auto; }
         .checkout-box h2 { text-align: center; margin-bottom: 15px; color: #2874f0; }
@@ -293,7 +294,7 @@
         <div id="allReviewsList" style="max-width: 600px; margin: 0 auto;"></div>
     </div>
 
-    <!-- Influencer Section -->
+    <!-- Influencer Section (Button calls the new form) -->
     <div class="influencer-section">
         <h2 data-translate="inf_title">Influencer Collaboration</h2>
         <p data-translate="inf_desc">
@@ -306,9 +307,34 @@
             <li data-translate="inf_li3">🏷️ Tag & Collaborate: Video ko apne Instagram/Facebook par upload karein aur humare handle @99shoppingmall ko tag karein.</li>
             <li data-translate="inf_li4">🎁 Get Rewards: Achhi performance wali video par aapko humari taraf se Special Gift diya jayega!</li>
         </ul>
-        <a href="https://wa.me/918187994033?text=Namaste,%20main%20ek%20influencer%20hoon%20aur%2099%20Shopping%20Mall%20ke%20saath%20collaborate%20karna%20chahta%20hoon.%20Mera%20profile%20dekhein:%20" class="btn-influencer" data-translate="inf_btn" target="_blank">
+        <button onclick="openInfluencerForm()" class="btn-influencer" data-translate="inf_btn">
             Apply for Collaboration
-        </a>
+        </button>
+    </div>
+
+    <!-- NEW: Influencer Form Modal -->
+    <div class="checkout-modal" id="influencerModal">
+        <div class="checkout-box">
+            <span class="close-btn" onclick="closeInfluencerForm()">&times;</span>
+            <h2 style="color: #e91e63;" data-translate="inf_form_title">Influencer Details</h2>
+            <p style="text-align: center; font-size: 0.8rem; color: #666; margin-bottom: 15px;" data-translate="inf_form_desc">Kripya apni details bharein taaki hum aapki profile dekh kar gift bhej sakein.</p>
+            
+            <form id="influencerForm" onsubmit="submitInfluencer(event)">
+                <div class="form-group">
+                    <label data-translate="inf_name">Your Name (आपका नाम)</label>
+                    <input type="text" id="infName" placeholder="Ex: Dinesh Kumar" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="inf_link">Social Media Link/Username</label>
+                    <input type="text" id="infLink" placeholder="Ex: @99shoppingmall or Instagram URL" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="inf_address">Your City/Village (आपका शहर/गांव)</label>
+                    <input type="text" id="infAddress" placeholder="Ex: Khutar, Shahjahanpur" required>
+                </div>
+                <button type="submit" class="btn-submit-order" style="background: #e91e63;" data-translate="inf_submit">Send Details on WhatsApp</button>
+            </form>
+        </div>
     </div>
 
     <!-- OWNER & CONTACT SECTION -->
@@ -341,11 +367,10 @@
         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3522.318521879306!2d80.06255731503096!3d28.08391658258449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDA1JzAyLjEiTiA4MMKwMDMnNTIuOSJF!5e0!3m2!1sen!2sin!4v1625000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
     </div>
 
-    <!-- Bottom Nav (Language Button Added) -->
+    <!-- Bottom Nav -->
     <div class="bottom-nav">
         <a href="#" class="nav-item active"><span>🏠</span><span data-translate="nav_home">Home</span></a>
         
-        <!-- Language Button (Replaces Categories) -->
         <button class="nav-item" onclick="toggleLanguage()">
             <span>🌐</span>
             <span id="langBtnText">हिंदी</span>
@@ -426,6 +451,9 @@
                 inf_li3: "🏷️ Tag & Collaborate: Upload the video on your Instagram/Facebook and tag our handle @99shoppingmall.",
                 inf_li4: "🎁 Get Rewards: You will get a Special Gift from us for a high-performing video!",
                 inf_btn: "Apply for Collaboration",
+                inf_form_title: "Influencer Details",
+                inf_form_desc: "Please enter your details so we can check your profile and send a gift.",
+                inf_name: "Your Name", inf_link: "Social Media Link/Username", inf_address: "Your City/Village", inf_submit: "Send Details on WhatsApp",
                 owner_title: "Owner, 99 Shopping Mall", contact_title: "Contact Us", addr_label: "Address:", address: "Buddha Park ke samne, Gram Narotha Devidas, Khutar Shahjahanpur",
                 join_group: "Join Group", join_channel: "Join Channel", follow_us: "Follow Us",
                 nav_home: "Home", nav_cat: "Categories", nav_cart: "Cart", nav_acc: "Account",
@@ -450,6 +478,9 @@
                 inf_li3: "🏷️ टैग और सहयोग: वीडियो को अपने इंस्टाग्राम/फेसबुक पर अपलोड करें और हमारे हैंडल @99shoppingmall को टैग करें।",
                 inf_li4: "🎁 इनाम पाएं: अच्छी परफॉर्मेंस वाली वीडियो पर आपको हमारी तरफ से स्पेशल गिफ्ट दिया जाएगा!",
                 inf_btn: "सहयोग के लिए आवेदन करें",
+                inf_form_title: "इन्फ्लुएंसर डिटेल्स",
+                inf_form_desc: "कृपया अपनी डिटेल्स भरें ताकि हम आपकी प्रोफाइल देखकर गिफ्ट भेज सकें।",
+                inf_name: "आपका नाम", inf_link: "सोशल मीडिया लिंक/यूजरनेम", inf_address: "आपका शहर/गांव", inf_submit: "व्हाट्सएप पर डिटेल्स भेजें",
                 owner_title: "मालिक, 99 शॉपिंग मॉल", contact_title: "संपर्क करें", addr_label: "पता:", address: "बुद्धा पार्क के सामने, ग्राम नरोठा देवीदास, खुटार शाहजहाँपुर",
                 join_group: "ग्रुप जॉइन करें", join_channel: "चैनल जॉइन करें", follow_us: "हमें फॉलो करें",
                 nav_home: "होम", nav_cat: "श्रेणियाँ", nav_cart: "कार्ट", nav_acc: "अकाउंट",
@@ -658,6 +689,33 @@
             total = 0;
             updateCart();
             closeCheckoutForm();
+        }
+
+        // --- Influencer Form Logic ---
+        function openInfluencerForm() {
+            document.getElementById('influencerModal').style.display = 'flex';
+        }
+
+        function closeInfluencerForm() {
+            document.getElementById('influencerModal').style.display = 'none';
+        }
+
+        function submitInfluencer(event) {
+            event.preventDefault();
+
+            let name = document.getElementById('infName').value;
+            let link = document.getElementById('infLink').value;
+            let address = document.getElementById('infAddress').value;
+
+            let msg = `*NEW INFLUENCER APPLICATION*%0A%0A`;
+            msg += `*Name:* ${name}%0A`;
+            msg += `*Social Media:* ${link}%0A`;
+            msg += `*City/Village:* ${address}%0A%0A`;
+            msg += `(I want to collaborate with 99 Shopping Mall)`;
+
+            window.open(`https://wa.me/918187994033?text=${msg}`, '_blank');
+            
+            closeInfluencerForm();
         }
     </script>
 </body>
