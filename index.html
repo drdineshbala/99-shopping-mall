@@ -27,25 +27,19 @@
 
         /* Products Section */
         .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin-top: 15px; }
-        .product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; padding-bottom: 15px;}
-        .product-card img { width: 100%; height: 160px; object-fit: contain; background-color: #f9f9f9; padding: 10px; border-bottom: 2px solid #eee; }
-        .product-card h4 { margin: 10px 0 5px 0; color: #333; font-size: 1.1rem;}
+        .product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; padding-bottom: 15px; display: flex; flex-direction: column; justify-content: space-between;}
+        
+        /* Photo styling */
+        .product-card img { width: 100%; height: 160px; object-fit: cover; border-bottom: 2px solid #eee; }
+        
+        .product-card h4 { margin: 10px 5px 5px 5px; color: #333; font-size: 1rem; line-height: 1.2;}
         .product-card .price { color: #cc0000; font-weight: bold; font-size: 1.3rem; margin-bottom: 10px; }
-        .product-card .btn-sm { background-color: #25D366; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; display: inline-block; }
+        .product-card .btn-sm { background-color: #25D366; color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; display: inline-block; width: 80%; margin: 0 auto;}
         .product-card .btn-sm:hover { background-color: #1ebd56; }
 
-        /* Owner/Logo Section - Perfect Circle */
+        /* Owner/Logo Section */
         .owner-section { text-align: center; margin-top: 40px; margin-bottom: 20px; display: flex; flex-direction: column; align-items: center; }
-        .owner-section img { 
-            width: 260px; 
-            height: 260px; 
-            border-radius: 50%; 
-            object-fit: cover; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
-            border: 6px solid #cc0000; 
-            background-color: #fff;
-            display: block;
-        }
+        .owner-section img { width: 260px; height: 260px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border: 6px solid #cc0000; background-color: #fff; display: block; }
         .owner-section h3 { margin-top: 15px; color: #333; font-size: 2rem; }
         .owner-section p { color: #666; font-size: 1.2rem; }
 
@@ -54,14 +48,12 @@
         .info-box h3 { color: #ffcc00; margin-bottom: 15px; }
         .info-box p { margin: 5px 0; font-size: 1.1rem; }
         
-        /* Buttons Setup */
         .btn-container { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
         .btn { padding: 12px 25px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; }
         
         .btn-wa { background-color: #25D366; color: white; box-shadow: 0 4px 8px rgba(37, 211, 102, 0.3); }
         .btn-call { background-color: #ff3333; color: white; box-shadow: 0 4px 8px rgba(255, 51, 51, 0.3); }
         
-        /* WhatsApp Group & Channel Buttons */
         .btn-group { background-color: #000; color: white; box-shadow: 0 4px 8px rgba(0,0,0, 0.3); width: 100%; max-width: 350px; justify-content: center; margin: 0 auto; display: flex; margin-bottom: 10px;}
         .btn-channel { background-color: #128C7E; color: white; box-shadow: 0 4px 8px rgba(18, 140, 126, 0.3); width: 100%; max-width: 350px; justify-content: center; margin: 0 auto; display: flex; margin-bottom: 15px; border: 2px solid #25D366;}
         
@@ -80,7 +72,7 @@
     <div class="container">
         <div class="hero">
             <h2>आपकी जरूरत का हर सामान</h2>
-            <p>मात्र <span>₹99</span> में उपलब्ध है!</p>
+            <p>मात्र <span>₹99</span> से शुरू!</p>
         </div>
         
         <!-- Categories -->
@@ -96,42 +88,105 @@
             <div class="category-card"><h3>🧸 खिलौने</h3><p>बच्चों के गेम्स</p></div>
         </div>
 
-        <!-- PRODUCTS SECTION -->
+        <!-- ================== SECTION 1: ₹99 PRODUCTS ================== -->
         <div style="text-align: center; margin-top: 30px;">
-            <h2 class="section-title">हमारे लोकप्रिय प्रोडक्ट्स</h2>
+            <h2 class="section-title">₹99 वाले लोकप्रिय प्रोडक्ट्स</h2>
         </div>
         
         <div class="product-grid">
-            <!-- Product 1 -->
+            <!-- Product 1: Soop -->
             <div class="product-card">
-                <img src="https://via.placeholder.com/200x150/eeeeee/999999?text=Product+1" alt="T-Shirt">
-                <h4>मेंस टी-शर्ट</h4>
+                <img src="soop.jpg" alt="Soop">
+                <h4>सूप (Soop)</h4>
                 <div class="price">₹99</div>
-                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20T-Shirt%20order%20karni%20hai" class="btn-sm" target="_blank">Order Now</a>
+                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Soop%20order%20karna%20hai" class="btn-sm" target="_blank">Order Now</a>
             </div>
 
-            <!-- Product 2 -->
+            <!-- Product 2: Baby Chair 1 -->
             <div class="product-card">
-                <img src="https://via.placeholder.com/200x150/eeeeee/999999?text=Product+2" alt="Teddy">
-                <h4>टेडी बियर</h4>
+                <img src="baby-chair1.jpg" alt="Baby Chair 1">
+                <h4>बेबी चेयर 1</h4>
                 <div class="price">₹99</div>
-                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Teddy%20Bear%20order%20karna%20hai" class="btn-sm" target="_blank">Order Now</a>
+                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Baby%20Chair%201%20order%20karni%20hai" class="btn-sm" target="_blank">Order Now</a>
             </div>
 
-            <!-- Product 3 -->
+            <!-- Product 3: Baby Chair 2 -->
             <div class="product-card">
-                <img src="https://via.placeholder.com/200x150/eeeeee/999999?text=Product+3" alt="Bottle">
-                <h4>वाटर बोतल</h4>
+                <img src="baby-chair2.jpg" alt="Baby Chair 2">
+                <h4>बेबी चेयर 2</h4>
                 <div class="price">₹99</div>
-                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Water%20Bottle%20order%20karni%20hai" class="btn-sm" target="_blank">Order Now</a>
+                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Baby%20Chair%202%20order%20karni%20hai" class="btn-sm" target="_blank">Order Now</a>
             </div>
-            
-            <!-- Product 4 -->
+
+            <!-- Product 4: Baby Chair 3 -->
             <div class="product-card">
-                <img src="https://via.placeholder.com/200x150/eeeeee/999999?text=Product+4" alt="Toy">
-                <h4>बच्चों का खिलौना</h4>
+                <img src="baby-chair3.jpg" alt="Baby Chair 3">
+                <h4>बेबी चेयर 3</h4>
                 <div class="price">₹99</div>
-                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Toy%20order%20karna%20hai" class="btn-sm" target="_blank">Order Now</a>
+                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Baby%20Chair%203%20order%20karni%20hai" class="btn-sm" target="_blank">Order Now</a>
+            </div>
+
+            <!-- Product 5: Baby Chair 4 -->
+            <div class="product-card">
+                <img src="baby-chair4.jpg" alt="Baby Chair 4">
+                <h4>बेबी चेयर 4</h4>
+                <div class="price">₹99</div>
+                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Baby%20Chair%204%20order%20karni%20hai" class="btn-sm" target="_blank">Order Now</a>
+            </div>
+
+            <!-- Product 6: Baby Chair 5 -->
+            <div class="product-card">
+                <img src="baby-chair5.jpg" alt="Baby Chair 5">
+                <h4>बेबी चेयर 5</h4>
+                <div class="price">₹99</div>
+                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Baby%20Chair%205%20order%20karni%20hai" class="btn-sm" target="_blank">Order Now</a>
+            </div>
+        </div>
+
+        <!-- ================== SECTION 2: ₹149 PRODUCTS ================== -->
+        <div style="text-align: center; margin-top: 40px;">
+            <h2 class="section-title">₹149 वाले प्रीमियम प्रोडक्ट्स</h2>
+        </div>
+        
+        <div class="product-grid">
+            <!-- Product 7: Sarbat Set -->
+            <div class="product-card">
+                <img src="sarbat-set.jpg" alt="Sarbat Set">
+                <h4>सरबत सेट</h4>
+                <div class="price">₹149</div>
+                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Sarbat%20Set%20order%20karna%20hai" class="btn-sm" target="_blank">Order Now</a>
+            </div>
+
+            <!-- Product 8: Gift Set -->
+            <div class="product-card">
+                <img src="gift-set.jpg" alt="Gift Set">
+                <h4>गिफ्ट सेट</h4>
+                <div class="price">₹149</div>
+                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Gift%20Set%20order%20karna%20hai" class="btn-sm" target="_blank">Order Now</a>
+            </div>
+
+            <!-- Product 9: Cup Set -->
+            <div class="product-card">
+                <img src="cup-set.jpg" alt="Cup Set">
+                <h4>कप सेट</h4>
+                <div class="price">₹149</div>
+                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Cup%20Set%20order%20karna%20hai" class="btn-sm" target="_blank">Order Now</a>
+            </div>
+
+            <!-- Product 10: Stool Printed -->
+            <div class="product-card">
+                <img src="stool-printed.jpg" alt="Stool Printed">
+                <h4>स्टूल (प्रिंटेड)</h4>
+                <div class="price">₹149</div>
+                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Printed%20Stool%20order%20karna%20hai" class="btn-sm" target="_blank">Order Now</a>
+            </div>
+
+            <!-- Product 11: Stool -->
+            <div class="product-card">
+                <img src="stool.jpg" alt="Stool">
+                <h4>स्टूल</h4>
+                <div class="price">₹149</div>
+                <a href="https://wa.me/918187994033?text=Namaste,%20mujhe%20Stool%20order%20karna%20hai" class="btn-sm" target="_blank">Order Now</a>
             </div>
         </div>
 
@@ -148,7 +203,7 @@
             <!-- WhatsApp Group Link Button -->
             <a href="https://chat.whatsapp.com/D2yPzJI1gE13Gurt0VpsNR?s=cl&p=a&iam=2" class="btn btn-group" target="_blank">👥 Join WhatsApp Group</a>
             
-            <!-- WhatsApp Channel Link Button (NEW) -->
+            <!-- WhatsApp Channel Link Button -->
             <a href="https://whatsapp.com/channel/0029VbE3o2Y9hXF7tQH7QK3f" class="btn btn-channel" target="_blank">📢 Join WhatsApp Channel</a>
             
             <!-- Direct Order/Call Buttons -->
